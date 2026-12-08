@@ -18,7 +18,7 @@
       --max-w: 720px;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", Helvetica, Arial, sans-serif;
       background: var(--bg); color: var(--text); line-height: 1.8; min-height: 100vh;
@@ -35,16 +35,32 @@
     h2 { font-size: 22px; font-weight: 700; margin: 48px 0 16px; color: var(--accent); }
     h3 { font-size: 17px; font-weight: 600; margin: 28px 0 8px; }
     p, li { font-size: 15px; color: var(--text-muted); line-height: 1.8; }
+    p + p { margin-top: 8px; }
     ul { padding-left: 20px; margin: 8px 0; }
+    li ul { margin: 4px 0; }
     strong { color: var(--text); }
     a { color: var(--accent); }
     hr { border: none; border-top: 1px solid var(--border); margin: 56px 0; }
+    [id] { scroll-margin-top: 16px; }
+    .lang-switch { display: flex; gap: 16px; margin-bottom: 32px; font-size: 14px; }
+    .app-index { margin: 8px 0 24px; }
+    .table-wrap { overflow-x: auto; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; color: var(--text-muted); }
+    th { color: var(--text); background: var(--bg-card); font-weight: 600; }
+    td:first-child { color: var(--text); white-space: nowrap; }
     .app-section { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 32px; margin: 32px 0; }
-    .app-section h2 { margin-top: 0; }
+    .app-section h3 { margin-top: 0; font-size: 20px; }
+    .app-section .lead { margin-bottom: 8px; }
+    .app-bebeat h3 { color: #4A9EF7; }
+    .app-notecheck h3 { color: #00D4AA; }
+    .app-bouncedeck h3, .app-pleple h3 { color: var(--accent); }
+    .effective { margin-top: 32px; }
     footer { border-top: 1px solid var(--border); padding: 40px 0; text-align: center; font-size: 13px; color: var(--text-muted); }
     footer a { color: var(--text-muted); text-decoration: none; }
     footer a:hover { color: var(--text); }
     .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; flex-wrap: wrap; }
+    @media (max-width: 480px) { .app-section { padding: 20px; } nav a { margin-left: 16px; } }
   </style>
 </head>
 <body>
@@ -52,10 +68,10 @@
     <div class="container">
       <a href="/" class="logo">last8</a>
       <nav>
-        <a href="/pickuru/">Pickuru</a>
         <a href="/bebeat/">BeBeat.</a>
         <a href="/notecheck/">NoteCheck</a>
-        <a href="/vocalcheck/">VocalCheck</a>
+        <a href="/privacy/#bouncedeck">BounceDeck</a>
+        <a href="/privacy/#pleple">プレプレプレイヤー</a>
       </nav>
     </div>
   </header>
@@ -63,95 +79,388 @@
   <main>
     <div class="container">
       <h1>Privacy Policy / プライバシーポリシー</h1>
-      <p class="updated">Last updated: 2026-03-06</p>
+      <p class="updated">制定日 / Effective date: 2026年12月8日 / December 8, 2026</p>
 
-      <p style="font-size: 15px; color: var(--text-muted); margin-bottom: 32px;">last8 が提供するアプリのプライバシーポリシーです。各アプリの詳細なプライバシーポリシーは、それぞれのページをご覧ください。<br>This page covers the privacy policies for apps by last8. See individual app pages for details.</p>
-
-      <div class="app-section">
-        <h2 style="color: #4A9EF7;">BeBeat.</h2>
-        <p>練習専用リズムエンジン / Practice-Only Rhythm Engine</p>
-        <p style="margin-top: 12px;"><a href="/bebeat/privacy/">BeBeat. プライバシーポリシー →</a></p>
+      <div class="lang-switch">
+        <a href="#ja">日本語</a>
+        <a href="#en">English</a>
       </div>
 
-      <div class="app-section">
-        <h2 style="color: #00D4AA;">NoteCheck</h2>
-        <p>ステージ直前の音確認ツール / Pre-Stage Pitch Reference Tool</p>
-      </div>
+      <!-- ===================== 日本語 ===================== -->
+      <section id="ja" lang="ja">
+        <h2>日本語</h2>
 
-      <div class="app-section">
-        <h2 style="color: #FF9500;">VocalCheck</h2>
-        <p>AIボーカルトレーニングコーチ / AI Vocal Training Coach</p>
-        <p style="margin-top: 12px;"><a href="/vocalcheck/privacy/">VocalCheck プライバシーポリシー →</a></p>
-      </div>
+        <p>Last8（開発者：Kentaro Yamamoto、所在地：日本）は、スマートフォン向けのアプリを提供しています。本プライバシーポリシー（以下「本ポリシー」）では、Last8 が提供する次のアプリ（以下総称して「各アプリ」）におけるデータの取り扱いについて説明します。</p>
+        <ul class="app-index">
+          <li><a href="#bebeat">BeBeat.</a>（BeBeat. – Rhythm for Practice）</li>
+          <li><a href="#notecheck">NoteCheck</a></li>
+          <li><a href="#bouncedeck">BounceDeck</a>（BounceDeck: Rough Mix Player）</li>
+          <li><a href="#pleple">プレプレプレイヤー</a>（英語名 PlePlePlayer）</li>
+        </ul>
+        <p>6 はアプリごとの内容で、それ以外（1〜5・7〜9）は各アプリに共通する内容です。両者が食い違う場合は、6 の記載が優先されます。</p>
+        <h3 id="summary">1. 概要</h3>
+        <ul>
+          <li><strong>アカウント登録は不要です。</strong>各アプリの中で、氏名・メールアドレス・電話番号などの入力を求めることはありません。</li>
+          <li><strong>曲・音声・写真は、どこにも送信（アップロード）しません。</strong>各アプリは、それらを端末の中で読み取り、再生や処理をするだけです。曲名・ファイル名・フォルダ名・保存場所（パス）も送信しません。</li>
+          <li><strong>Last8 が運営するサーバーへデータを送信する機能はありません。</strong>各アプリが外部へ送信するのは、Google の Firebase への使用状況データとクラッシュレポートだけです（次の項目のとおり）。</li>
+          <li><strong>BeBeat.・BounceDeck・プレプレプレイヤーは、アプリの改善のため、初期設定では使用状況データ（Firebase Analytics）を Google の Firebase へ送信します。</strong>BounceDeck とプレプレプレイヤーは、クラッシュレポート（Firebase Crashlytics）も送信します。NoteCheck はどちらも送信しません。送信する内容は「3. 使用状況データとクラッシュレポートの送信」と「6. アプリごとの取り扱い」に記載しています。送信するアプリでは、設定からいつでもオフにできます。</li>
+          <li>広告は表示しません。広告識別子（iOS の IDFA、Android の広告 ID）は使いません。トラッキングは行わず、App Tracking Transparency（ATT）の許可を求めることもありません。</li>
+        </ul>
+        <h3 id="data-sent">2. アプリごとの送信の一覧</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>アプリ</th><th>使用状況データ（Firebase Analytics）</th><th>クラッシュレポート（Firebase Crashlytics）</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>BeBeat.</td><td>送信します（オフにできます）</td><td>送信しません</td></tr>
+              <tr><td>NoteCheck</td><td>送信しません</td><td>送信しません</td></tr>
+              <tr><td>BounceDeck</td><td>送信します（オフにできます）</td><td>送信します（オフにできます）</td></tr>
+              <tr><td>プレプレプレイヤー</td><td>送信します（オフにできます）</td><td>送信します（オフにできます）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>各アプリは、これ以外のデータを送信しません。</p>
+        <h3 id="usage-data">3. 使用状況データとクラッシュレポートの送信</h3>
+        <p><strong>使用状況データ（Firebase Analytics）</strong></p>
+        <p>どの機能がどれくらい使われているかを知り、アプリを改善するために送信します。お客様個人を特定する情報とは結び付けず、トラッキングにも使いません。</p>
+        <p>各アプリが送信するイベントは、6 に記載のとおりです。イベントに付けて送信するのは、数値（回数・時間・テンポ・再生位置など）と決まった区分だけで、曲名・ファイル名・フォルダ名は含みません。</p>
+        <p>これに加えて、Firebase Analytics が自動で次の情報を収集します。</p>
+        <ul>
+          <li>アプリインスタンス ID（アプリのインストールごとに Firebase が生成する識別子）</li>
+          <li>初回起動・セッション開始などの自動収集イベント</li>
+          <li>アプリのバージョン、OS のバージョン、機種、言語の設定</li>
+          <li>IP アドレスから Google が推定するおおよその位置（国・地域・市区町村）。Google によると、Google アナリティクス 4 は IP アドレスを記録・保存しません（<a href="https://support.google.com/analytics/answer/12017362">Google のヘルプ</a>）。</li>
+        </ul>
+        <p>自動で収集される項目の詳細は <a href="https://support.google.com/analytics/answer/9234069">Google のヘルプ</a> をご覧ください。</p>
+        <p><strong>クラッシュレポート（Firebase Crashlytics）</strong></p>
+        <p>BounceDeck とプレプレプレイヤーは、不具合を直すためにクラッシュレポートを送信します。アプリが予期せず終了したときや、想定外のエラーが起きたときに、エラーの内容と起きた箇所（スタックトレース）、機種や OS のバージョンなどの端末の状態、アプリのインストールごとに Crashlytics が生成する識別子を送信します。エラーの内容に含まれるファイルやフォルダの場所（パス）は、送信する前に取り除きます。</p>
+        <p><strong>オフにする方法</strong></p>
+        <p>送信するアプリ（BeBeat.・BounceDeck・プレプレプレイヤー）の設定で、使用状況データの送信の項目（BeBeat. は「Share usage data」、BounceDeck とプレプレプレイヤーは「使用状況データを送る」）をオフにしてください。設定の開き方と、英語の表示での項目の名前は、6 に記載のとおりです。初期設定ではオンです。オフの間は、使用状況データもクラッシュレポートも送信しません。オフにしても、すでに送信したデータは削除されません。</p>
+        <p><strong>保存期間と保存場所</strong></p>
+        <p>使用状況データのうち、イベント単位のデータは、Google アナリティクスの設定で保存期間を 2 か月にしています。集計済みのレポートは、それより長く残ることがあります。クラッシュレポートは 90 日間保存されます。データは、米国など日本国外にある Google のサーバーで処理される場合があります。詳しくは <a href="https://firebase.google.com/support/privacy">Firebase のプライバシー情報</a> および <a href="https://policies.google.com/privacy">Google プライバシーポリシー</a> をご覧ください。</p>
+        <h3 id="device-data">4. 端末内に保存するデータと削除</h3>
+        <p>各アプリは、設定や記録などを、お使いの端末内（アプリの保存領域）に保存します。保存するデータは 6 に記載のとおりで、アプリの動作のためだけに使い、送信しません。</p>
+        <p>端末からアプリを削除すると、そのアプリが端末内に保存したデータも削除されます（お客様が選んだフォルダの中の曲や、写真ライブラリの写真など、アプリの外にあるものは削除されません）。端末のバックアップに含まれている場合は、そのバックアップには残ります。</p>
+        <p><strong>レビューの依頼</strong></p>
+        <p>App Store・Google Play のレビューの依頼には、OS 標準の画面を使います。依頼を表示するかどうかは OS が決め、レビューの投稿は Apple・Google のサービスで行われます。各アプリがレビューの内容を受け取ることはありません。</p>
+        <h3 id="sharing">5. データの第三者との共有</h3>
+        <p>使用状況データとクラッシュレポートの送信先は、Google（Firebase）のみです。法令に基づく場合を除き、それ以外の第三者にデータを提供・販売することはありません。</p>
+        <h3 id="apps">6. アプリごとの取り扱い</h3>
+        <div class="app-section app-bebeat" id="bebeat">
+          <h3>BeBeat.</h3>
+          <p class="lead">リズム練習アプリです（iPhone・Android）。BeBeat. の画面は英語で表示されます。</p>
+          <ul>
+            <li><strong>使う SDK</strong>：Firebase Analytics（使用状況データ）。Firebase Crashlytics は使いません。</li>
+            <li><strong>送信するイベント</strong>
+              <ul>
+                <li>アプリを起動したこと</li>
+                <li>練習を始めたこと（BPM、拍子）</li>
+                <li>練習を終えたこと（練習時間、BPM）。練習時間が 30 秒未満のときは送信しません。</li>
+              </ul>
+            </li>
+            <li><strong>送信しないデータ</strong>：練習の履歴、保存したパターン、Bluetooth 機器の名前、音声</li>
+            <li><strong>端末内に保存するデータ</strong>
+              <ul>
+                <li>練習の履歴（BPM、拍子、開始・終了の時刻、練習時間、練習したパターンの識別子）</li>
+                <li>練習ごとの目標 BPM</li>
+                <li>保存したパターン（出どころを含む）</li>
+                <li>アプリの設定（最後に使った BPM、拍子とリズム、Bluetooth 機器の名前ごとの同期の調整値、「Share usage data」のオン・オフ）</li>
+                <li>最後にレビューを依頼した日時</li>
+              </ul>
+            </li>
+            <li><strong>使う権限</strong>：ありません（マイクは使いません）。</li>
+            <li><strong>オフにする方法</strong>：メイン画面右上の歯車アイコンから設定を開き、「Share usage data」をオフにしてください。v0.3.6 以前のバージョンで表示していた同意画面で許可しなかった方は、アップデート後もオフのままです。アプリを再インストールすると、初期設定（オン）に戻ります。</li>
+          </ul>
+        </div>
 
-      <div class="app-section">
-        <h2 style="color: #FF6B8A;">Pickuru</h2>
-        <p>SNS動画ベストテイク選定アプリ / Best Video Take Selector for SNS</p>
-        <p style="margin-top: 12px;"><a href="/pickuru/privacy/">Pickuru プライバシーポリシー →</a></p>
-      </div>
+        <div class="app-section app-notecheck" id="notecheck">
+          <h3>NoteCheck</h3>
+          <p class="lead">ステージ前に音程を確かめるためのアプリです（iPhone・Android）。</p>
+          <ul>
+            <li><strong>使う SDK</strong>：Firebase は使いません。</li>
+            <li><strong>送信するデータ</strong>：ありません。ネットワークを使う機能はありません。</li>
+            <li><strong>端末内に保存するデータ</strong>
+              <ul>
+                <li>選んだオクターブ</li>
+                <li>レビュー依頼のための記録（アプリを使った日数、最後に使った日、最後にレビューを依頼した日時）</li>
+              </ul>
+            </li>
+            <li><strong>使う権限</strong>：ありません（マイクは使いません）。</li>
+          </ul>
+        </div>
 
-      <h2>日本語（共通方針）</h2>
+        <div class="app-section app-bouncedeck" id="bouncedeck">
+          <h3>BounceDeck</h3>
+          <p class="lead">仮ミックスを聴いて確かめるプレーヤーです（iPhone）。お客様が選んだフォルダ（iCloud Drive または端末内）にあるファイルを読み取って再生します。</p>
+          <ul>
+            <li><strong>使う SDK</strong>：Firebase Analytics（使用状況データ）、Firebase Crashlytics（クラッシュレポート）</li>
+            <li><strong>送信するイベント</strong>
+              <ul>
+                <li>フォルダを選んだこと（初めて選んだか）</li>
+                <li>ファイルを再生したこと（ファイルの形式、同じフォルダにあるファイルの数）</li>
+                <li>聴き比べで別のファイルに切り替えたこと（再生中だったか、曲の何秒目か）</li>
+                <li>聴き終えたこと（聴いた長さ、切り替えた回数、リピートした回数、バックグラウンドで聴いたか（画面のロック中や、ほかのアプリを使っているあいだ））</li>
+                <li>再生のエラーが起きたこと（エラーの種類）</li>
+                <li>スキンを変えたこと（どのスキンか）</li>
+              </ul>
+            </li>
+            <li><strong>送信しないデータ</strong>：音声ファイル、ファイル名、フォルダ名、保存場所（パス）</li>
+            <li><strong>端末内に保存するデータ</strong>
+              <ul>
+                <li>選んだフォルダ（次回も同じフォルダを開くための情報）</li>
+                <li>アプリの設定（スキンの選択、「使用状況データを送る」のオン・オフ）</li>
+                <li>レビュー依頼のための記録（再生した日、最後にレビューを依頼した日時）</li>
+                <li>最近再生した iCloud Drive のファイル（再生をなめらかにするため、端末内にダウンロードしたまま残すことがあります。最大でおよそ 2GB）</li>
+              </ul>
+            </li>
+            <li><strong>使う権限</strong>：ありません。フォルダは iPhone 標準のファイルの選択画面で選びます。</li>
+            <li><strong>オフにする方法</strong>：ホーム右上の歯車アイコンから設定を開き、「使用状況データを送る」（英語の表示では「Share usage data」）をオフにしてください。</li>
+          </ul>
+        </div>
 
-      <h3>1. 収集する情報</h3>
-      <p>last8 のアプリは、ユーザーの個人情報を収集しません。</p>
-      <ul>
-        <li>アカウント登録: なし</li>
-        <li>アプリ内分析/広告/トラッキング: なし</li>
-        <li>端末外（サーバー等）への送信: なし</li>
-      </ul>
+        <div class="app-section app-pleple" id="pleple">
+          <h3>プレプレプレイヤー</h3>
+          <p class="lead">音楽プレーヤーです（iPhone）。お客様が選んだフォルダ（iCloud Drive または端末内）にある曲を読み取って再生します。</p>
+          <ul>
+            <li><strong>使う SDK</strong>：Firebase Analytics（使用状況データ）、Firebase Crashlytics（クラッシュレポート）</li>
+            <li><strong>曲の解析</strong>：キメ・ドラム・サビの場所を見つける処理は、iOS に組み込まれた機能（Apple の SoundAnalysis など）を使い、すべて端末の中で行います。</li>
+            <li><strong>送信するイベント</strong>
+              <ul>
+                <li>フォルダを選んだこと</li>
+                <li>曲を聴いたこと（聴いた長さの区分（30 秒未満・2 分未満・5 分未満・5 分以上）、その曲の間にパッドを押した回数）</li>
+                <li>着せかえを替えたこと（最初から入っている着せかえのどれか。マイ着せかえの場合は「マイ着せかえ」であることだけで、名前は送信しません）</li>
+                <li>マイ着せかえを保存したこと</li>
+                <li>曲から切り取った音をパッドに入れたこと（自分で切り取ったか、キメ・ドラム・サビの候補から選んだか）</li>
+                <li>パッドを元の音に戻したこと</li>
+                <li>曲から切り取った音を効果音に入れたこと（起動音・接続音・再生音・停止音のどれか）</li>
+              </ul>
+            </li>
+            <li><strong>送信しないデータ</strong>：曲（音声）、曲名・アーティスト名・アルバム名、ファイル名、フォルダ名、保存場所（パス）、ジャケットや写真、曲から切り取った音、マイ着せかえの名前。曲や着せかえを他の人と共有する機能はありません。</li>
+            <li><strong>端末内に保存するデータ</strong>
+              <ul>
+                <li>選んだフォルダ（次回も同じフォルダを開くための情報）</li>
+                <li>アプリの設定（着せかえの選択、「効果音をオフ」と「使用状況データを送る」のオン・オフ）</li>
+                <li>マイ着せかえ（名前、背景・色・ボタンなどの設定）</li>
+                <li>背景に使う写真（写真ライブラリから選んだ写真、または曲のジャケットや同じフォルダにある画像を、アプリの中にコピーしたもの）</li>
+                <li>曲から切り取った音（パッドや効果音に入れたもの）と、どの曲のパッドに設定したかの情報</li>
+                <li>曲の解析の結果（キメ・ドラム・サビの場所と、自動でパッドに入れるために切り取った音）</li>
+                <li>レビュー依頼のための記録（アプリを使った日の記録（最大 10 日分）、最後にレビューを依頼した日時）</li>
+              </ul>
+            </li>
+            <li><strong>使う権限</strong>：ありません。背景に使う写真は、iPhone 標準の写真の選択画面から選びます。アプリに渡るのはお客様が選んだ写真だけで、アプリが写真ライブラリ全体を読み取ることはありません。選んだ写真は縮小してアプリの中にコピーし、背景の表示にだけ使います。</li>
+            <li><strong>オフにする方法</strong>：ホーム（フォルダの一覧）右上の「設定」ボタン（または再生画面右上の「メニュー」ボタン）から設定を開き、「使用状況データを送る」（英語の表示では「Send usage data」）をオフにしてください。</li>
+          </ul>
+        </div>
 
-      <h3>2. 端末内に保存する情報</h3>
-      <p>アプリの使い勝手のために、設定やデータを<strong>端末内</strong>に保存する場合があります。この情報はアプリの動作にのみ利用し、第三者へ共有しません。</p>
-
-      <h3>3. 第三者提供</h3>
-      <p>当アプリは、ユーザー情報を第三者に提供しません。</p>
-
-      <h3>4. セキュリティ</h3>
-      <p>当アプリはネットワーク通信を前提としない設計です。端末内に保存される情報は、OS の仕組みにより保護されます。</p>
-
-      <h3>5. お問い合わせ</h3>
-      <p>不具合報告・お問い合わせは以下からお願いします。</p>
-      <ul>
-        <li>Email: <a href="mailto:last8.dev@gmail.com">last8.dev@gmail.com</a></li>
-      </ul>
+        <h3 id="children">7. 子どものプライバシー</h3>
+        <p>各アプリは特定の年齢層を対象としておらず、13 歳未満の子どもを対象としたものではありません。13 歳未満の子どもから、意図して個人情報を集めることはありません。13 歳未満の子どもの情報が送信されたと思われる場合は、「8. お問い合わせ」の連絡先までご連絡ください。削除に努めます。使用状況データの送信は年齢にかかわらず同じ扱いで、送信するアプリでは設定からオフにできます。</p>
+        <h3 id="contact">8. お問い合わせ</h3>
+        <p>本ポリシーに関するご質問は、次のお問い合わせフォームまたはメールでご連絡ください。お問い合わせフォームには Google フォーム（Google のサービス）を使っており、お送りいただいた内容は Google のサービスに保存されます。お問い合わせの際にいただいた内容（メールアドレスなど）は、お問い合わせへの返信と対応のためにのみ使用します。</p>
+        <ul>
+          <li><strong>お問い合わせフォーム</strong>：<a href="https://forms.gle/aN37YC6E6BJyTHUA7">https://forms.gle/aN37YC6E6BJyTHUA7</a></li>
+          <li><strong>メール</strong>：<a href="mailto:last8.dev@gmail.com">last8.dev@gmail.com</a></li>
+          <li><strong>開発者</strong>：Last8 / Kentaro Yamamoto</li>
+        </ul>
+        <h3 id="changes">9. ポリシーの変更</h3>
+        <p>本ポリシーは、アプリや機能の追加、法令の変更などに応じて変更することがあります。重要な変更がある場合は、本ページまたは各アプリのストアページでお知らせします。変更後の本ポリシーは、本ページに掲載した時点から効力を生じます。</p>
+        <p class="effective"><strong>制定日</strong>：2026年12月8日</p>
+      </section>
 
       <hr>
 
-      <h2>English (Common Policy)</h2>
+      <!-- ===================== English ===================== -->
+      <section id="en" lang="en">
+        <h2>English</h2>
 
-      <h3>1. Information We Collect</h3>
-      <p>Apps by last8 do not collect personal information.</p>
-      <ul>
-        <li>No account registration</li>
-        <li>No analytics / ads / tracking SDKs</li>
-        <li>No data is transmitted to external servers</li>
-      </ul>
+        <p>Last8 ("Last8," "we," or "us") is an app developer based in Japan, run by Kentaro Yamamoto. This Privacy Policy ("this Policy") explains how the following apps from Last8 (each, an "App," and together, the "Apps") handle your data.</p>
+        <ul class="app-index">
+          <li><a href="#en-bebeat">BeBeat.</a> (BeBeat. – Rhythm for Practice)</li>
+          <li><a href="#en-notecheck">NoteCheck</a></li>
+          <li><a href="#en-bouncedeck">BounceDeck</a> (BounceDeck: Rough Mix Player)</li>
+          <li><a href="#en-pleple">PlePlePlayer</a> (プレプレプレイヤー in Japanese)</li>
+        </ul>
+        <p>Section 6 covers each App; all other sections (1–5 and 7–9) apply to all of the Apps. If they conflict, Section 6 applies.</p>
+        <h3 id="en-summary">1. Summary</h3>
+        <ul>
+          <li><strong>No account is needed.</strong> The Apps never ask you to enter your name, email address, or phone number.</li>
+          <li><strong>The Apps never upload or send your songs, audio, or photos.</strong> They only read, play, and process them on your device. Song titles, file names, folder names, and paths are never sent either.</li>
+          <li><strong>The Apps never send data to any server run by Last8.</strong> The only data the Apps send is the usage statistics and crash reports sent to Google Firebase.</li>
+          <li><strong>BeBeat., BounceDeck, and PlePlePlayer send usage statistics (Firebase Analytics) to Google Firebase by default, to help improve them.</strong> BounceDeck and PlePlePlayer also send crash reports (Firebase Crashlytics). NoteCheck sends neither. Section 3 and each App's entry in Section 6 list what is sent. In the Apps that send data, you can turn this off in Settings at any time.</li>
+          <li>The Apps show no ads and do not use advertising identifiers (the IDFA on iOS or the advertising ID on Android). They do not track you and do not ask for App Tracking Transparency (ATT) permission.</li>
+        </ul>
+        <h3 id="en-data-sent">2. What Each App Sends</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>App</th><th>Usage statistics (Firebase Analytics)</th><th>Crash reports (Firebase Crashlytics)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>BeBeat.</td><td>Yes (can be turned off)</td><td>No</td></tr>
+              <tr><td>NoteCheck</td><td>No</td><td>No</td></tr>
+              <tr><td>BounceDeck</td><td>Yes (can be turned off)</td><td>Yes (can be turned off)</td></tr>
+              <tr><td>PlePlePlayer</td><td>Yes (can be turned off)</td><td>Yes (can be turned off)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The Apps send no other data.</p>
+        <h3 id="en-usage-data">3. Usage Statistics and Crash Reports</h3>
+        <p><strong>Usage statistics (Firebase Analytics)</strong></p>
+        <p>We use usage statistics to see which features are used and how often, and to improve the Apps. This data is not linked to your name, email address, or any account, and is not used for tracking.</p>
+        <p>Each App's entry in Section 6 lists the events it sends. Along with each event, the Apps send only numbers (such as counts, durations, tempo, and playback position) and fixed categories. Song titles, file names, and folder names are never included.</p>
+        <p>In addition, Firebase Analytics automatically collects:</p>
+        <ul>
+          <li>An app instance ID (an identifier Firebase generates for each installation of an App)</li>
+          <li>Automatic events such as first open and session start</li>
+          <li>App version, OS version, device model, and language setting</li>
+          <li>Approximate location (country, region, and city), estimated by Google from your IP address. Google states that Google Analytics 4 does not log or store IP addresses (see <a href="https://support.google.com/analytics/answer/12017362">Google's help page</a>).</li>
+        </ul>
+        <p>See <a href="https://support.google.com/analytics/answer/9234069">Google's help page</a> for details of what is collected automatically.</p>
+        <p><strong>Crash reports (Firebase Crashlytics)</strong></p>
+        <p>BounceDeck and PlePlePlayer send crash reports to help us find and fix bugs. When an App crashes or encounters a serious unexpected error, a crash report is sent with the error message and stack trace, device model, OS version, basic device state (such as free memory and disk space), and an ID that Crashlytics generates for each installation of the App. File and folder paths are removed from error messages before sending.</p>
+        <p><strong>How to turn it off</strong></p>
+        <p>In the Apps that send data (BeBeat., BounceDeck, and PlePlePlayer), turn off "Share usage data" or "Send usage data" in Settings. BeBeat. and BounceDeck show "Share usage data"; PlePlePlayer shows "Send usage data". Each App's entry in Section 6 tells you how to open Settings. It is on by default. While it is off, neither usage statistics nor crash reports are sent. Turning it off does not delete data that has already been sent.</p>
+        <p><strong>Data retention and transfers</strong></p>
+        <p>Event-level usage statistics are kept for 2 months (the data retention period set in Google Analytics); aggregated reports may be kept longer. Crash reports are kept for 90 days. Google may process this data on servers outside Japan, including in the United States. For details, see <a href="https://firebase.google.com/support/privacy">Firebase's privacy information</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+        <h3 id="en-device-data">4. Data Stored on Your Device</h3>
+        <p>The Apps store settings, history, and similar data on your device (in each App's own storage). Each App's entry in Section 6 lists what it stores. This data is used only to make the App work and is not sent anywhere.</p>
+        <p>Deleting an App from your device removes the data that App stored on your device. Files outside the App, such as songs in a folder you picked or photos in your photo library, are not deleted. Data included in a device backup remains in that backup.</p>
+        <p><strong>Rating prompts</strong></p>
+        <p>Some Apps use Apple's or Google's standard prompt to ask for a rating on the App Store or Google Play. Apple or Google decides whether the prompt is shown, and ratings and reviews are handled by them. The Apps never receive your rating or review.</p>
+        <h3 id="en-sharing">5. Sharing with Third Parties</h3>
+        <p>Usage statistics and crash reports are sent only to Google (Firebase). We do not share data with any other third party, except where required by law. We do not sell your personal information or share it for cross-context behavioral advertising.</p>
+        <h3 id="en-apps">6. Details for Each App</h3>
+        <div class="app-section app-bebeat" id="en-bebeat">
+          <h3>BeBeat.</h3>
+          <p class="lead">A rhythm practice app (iPhone and Android).</p>
+          <ul>
+            <li><strong>SDKs used</strong>: Firebase Analytics (usage statistics). Firebase Crashlytics is not used.</li>
+            <li><strong>Events sent</strong>
+              <ul>
+                <li>App launch</li>
+                <li>Practice start (BPM, time signature)</li>
+                <li>Practice end (duration, BPM). Sessions shorter than 30 seconds are not sent.</li>
+              </ul>
+            </li>
+            <li><strong>Not sent</strong>: your practice history, saved patterns, Bluetooth device names, and audio</li>
+            <li><strong>Stored on your device</strong>
+              <ul>
+                <li>Practice history (BPM, time signature, start and end times, duration, and an identifier of the pattern practiced)</li>
+                <li>Target BPM for each exercise</li>
+                <li>Saved patterns (including where each pattern came from)</li>
+                <li>App settings (last used BPM, time signature and rhythm, Bluetooth latency adjustment for each device (stored by device name), and whether "Share usage data" is on)</li>
+                <li>When the App last asked for a review</li>
+              </ul>
+            </li>
+            <li><strong>Permissions</strong>: none (the App does not use the microphone)</li>
+            <li><strong>How to turn it off</strong>: Tap the gear icon at the top right of the main screen to open Settings, then turn off "Share usage data". If you declined on the consent screen shown in version 0.3.6 or earlier, the setting remains off after you update. Reinstalling the App resets the setting to its default (on).</li>
+          </ul>
+        </div>
 
-      <h3>2. Information Stored on Device</h3>
-      <p>For usability, apps may store settings and data <strong>locally on your device</strong>. This data is used only for app functionality and is not shared with third parties.</p>
+        <div class="app-section app-notecheck" id="en-notecheck">
+          <h3>NoteCheck</h3>
+          <p class="lead">An app for checking notes and pitches right before you go on stage (iPhone and Android).</p>
+          <ul>
+            <li><strong>SDKs used</strong>: none for analytics (Firebase is not used).</li>
+            <li><strong>Events sent</strong>: none. The App does not send anything over the network.</li>
+            <li><strong>Stored on your device</strong>
+              <ul>
+                <li>The octave you selected</li>
+                <li>Review prompt history (how many days you used the App, the last day you used it, and when the App last asked for a review)</li>
+              </ul>
+            </li>
+            <li><strong>Permissions</strong>: none (the App does not use the microphone)</li>
+          </ul>
+        </div>
 
-      <h3>3. Sharing with Third Parties</h3>
-      <p>We do not share user data with third parties.</p>
+        <div class="app-section app-bouncedeck" id="en-bouncedeck">
+          <h3>BounceDeck</h3>
+          <p class="lead">A simple player for listening to rough mixes (iPhone). It reads and plays files in the folder you pick (in iCloud Drive or on your device).</p>
+          <ul>
+            <li><strong>SDKs used</strong>: Firebase Analytics (usage statistics) and Firebase Crashlytics (crash reports)</li>
+            <li><strong>Events sent</strong>
+              <ul>
+                <li>Picking a folder (whether it is the first time)</li>
+                <li>Playing a file (file format, number of files in the folder)</li>
+                <li>Switching to another version while comparing (whether audio was playing, the position in the song in seconds)</li>
+                <li>Finishing a listening session (duration, number of switches, how many times the file repeated, and whether you kept listening in the background, with the screen locked or while using another app)</li>
+                <li>A playback error (type of error)</li>
+                <li>Changing the skin (which skin)</li>
+              </ul>
+            </li>
+            <li><strong>Not sent</strong>: audio files, file names, folder names, and paths</li>
+            <li><strong>Stored on your device</strong>
+              <ul>
+                <li>The folder you chose (information used to reopen it next time)</li>
+                <li>App settings (your skin choice and whether "Share usage data" is on)</li>
+                <li>Review prompt history (which days you played audio, and when the App last asked for a review)</li>
+                <li>Recently played iCloud Drive files, which may be kept downloaded on your device so playback stays smooth (up to about 2 GB)</li>
+              </ul>
+            </li>
+            <li><strong>Permissions</strong>: none. You pick the folder with the standard iPhone file picker.</li>
+            <li><strong>How to turn it off</strong>: Tap the gear icon at the top right of the App's home screen to open Settings, then turn off "Share usage data".</li>
+          </ul>
+        </div>
 
-      <h3>4. Security</h3>
-      <p>Apps are designed to work offline without network communication. Locally stored data is protected by the operating system.</p>
+        <div class="app-section app-pleple" id="en-pleple">
+          <h3>PlePlePlayer</h3>
+          <p class="lead">A music player (iPhone). It reads and plays the songs in the folder you pick (in iCloud Drive or on your device).</p>
+          <ul>
+            <li><strong>SDKs used</strong>: Firebase Analytics (usage statistics) and Firebase Crashlytics (crash reports)</li>
+            <li><strong>Song analysis</strong>: Finding hits, drum beats, and choruses happens entirely on your device, using features built into iOS (such as Apple's SoundAnalysis).</li>
+            <li><strong>Events sent</strong>
+              <ul>
+                <li>Picking a folder</li>
+                <li>Listening to a song (how long you listened, as a range: under 30 seconds, under 2 minutes, under 5 minutes, or 5 minutes or more; and how many times you pressed the pads during that song)</li>
+                <li>Changing the theme (which built-in theme; for a theme you created, only the fact that it is your own theme — never its name)</li>
+                <li>Saving a theme you created</li>
+                <li>Adding a clip cut from a song to a pad (whether you cut it yourself or picked a hit, drum, or chorus suggestion)</li>
+                <li>Restoring a pad's original sound</li>
+                <li>Adding a clip cut from a song to a sound effect (startup, connect, play, or stop)</li>
+              </ul>
+            </li>
+            <li><strong>Not sent</strong>: songs (audio), song titles, artist and album names, file names, folder names, paths, cover art and photos, clips you cut from songs, and the names of your themes. The App has no features for sharing songs or themes with other people.</li>
+            <li><strong>Stored on your device</strong>
+              <ul>
+                <li>The folder you chose (information used to reopen it next time)</li>
+                <li>App settings (your theme choice, and whether "Turn off sound effects" and "Send usage data" are on)</li>
+                <li>Your own themes (name and settings such as background, colors, and buttons)</li>
+                <li>Background images (photos you pick from your photo library, or cover art and images from the same folder, copied into the App)</li>
+                <li>Clips you cut from songs for the pads or sound effects, and which song's pads use them</li>
+                <li>Song analysis results (positions of hits, drum beats, and choruses, and clips cut automatically for the pads)</li>
+                <li>Review prompt history (which days you opened the App, up to the most recent 10, and when the App last asked for a review)</li>
+              </ul>
+            </li>
+            <li><strong>Permissions</strong>: none. You pick background photos with the standard iPhone photo picker. Only the photo you pick is passed to the App; the App has no access to the rest of your photo library. The picked photo is resized, copied into the App, and used only as a background.</li>
+            <li><strong>How to turn it off</strong>: Open Settings with the "Settings" button at the top right of the App's home screen, the folder list (or the "Menu" button at the top right of the player screen), and turn off "Send usage data".</li>
+          </ul>
+        </div>
 
-      <h3>5. Contact</h3>
-      <p>For questions or bug reports:</p>
-      <ul>
-        <li>Email: <a href="mailto:last8.dev@gmail.com">last8.dev@gmail.com</a></li>
-      </ul>
+        <h3 id="en-children">7. Children's Privacy</h3>
+        <p>The Apps are general-audience apps and are not directed to children under 13. We do not knowingly collect personal information from children under 13. If you believe that information about a child under 13 has been sent to us, please contact us (see Section 8) and we will take steps to delete it. Usage statistics work the same way for everyone and can be turned off in Settings in the Apps that send them.</p>
+        <h3 id="en-contact">8. Contact</h3>
+        <p>For questions about this Policy, please contact us through the contact form or at the email address below. The contact form is provided by Google (Google Forms), so what you send through it is stored in Google's services. What you send via the form or email (such as your email address) is used only to respond to you.</p>
+        <ul>
+          <li><strong>Contact form</strong>: <a href="https://forms.gle/aN37YC6E6BJyTHUA7">https://forms.gle/aN37YC6E6BJyTHUA7</a></li>
+          <li><strong>Email</strong>: <a href="mailto:last8.dev@gmail.com">last8.dev@gmail.com</a></li>
+          <li><strong>Developer</strong>: Last8 / Kentaro Yamamoto</li>
+        </ul>
+        <h3 id="en-changes">9. Changes to This Policy</h3>
+        <p>We may update this Policy when we add apps or features or when laws change. We will announce significant changes on this page or on the Apps' store listings. Changes take effect when posted on this page.</p>
+        <p class="effective"><strong>Effective date</strong>: December 8, 2026</p>
+      </section>
     </div>
   </main>
 
   <footer>
     <div class="container">
       <div class="footer-links">
-        <a href="/pickuru/">Pickuru</a>
         <a href="/bebeat/">BeBeat.</a>
         <a href="/notecheck/">NoteCheck</a>
-        <a href="/vocalcheck/">VocalCheck</a>
+        <a href="/privacy/#bouncedeck">BounceDeck</a>
+        <a href="/privacy/#pleple">プレプレプレイヤー</a>
         <a href="/privacy/">プライバシーポリシー</a>
+        <a href="https://forms.gle/aN37YC6E6BJyTHUA7">お問い合わせ</a>
       </div>
       <p>&copy; 2026 last8 by Kentaro Yamamoto. All rights reserved.</p>
     </div>

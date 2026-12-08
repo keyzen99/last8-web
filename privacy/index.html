@@ -43,6 +43,8 @@
     hr { border: none; border-top: 1px solid var(--border); margin: 56px 0; }
     [id] { scroll-margin-top: 16px; }
     .lang-switch { display: flex; gap: 16px; margin-bottom: 32px; font-size: 14px; }
+    .lang-switch a[aria-current="true"] { color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+    html.js-lang [data-lang-hidden], html.js-lang .lang-sep { display: none; }
     .app-index { margin: 8px 0 24px; }
     .table-wrap { overflow-x: auto; margin: 12px 0; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -267,7 +269,7 @@
         <p class="effective"><strong>制定日</strong>：2026年12月8日</p>
       </section>
 
-      <hr>
+      <hr class="lang-sep">
 
       <!-- ===================== English ===================== -->
       <section id="en" lang="en">
@@ -465,5 +467,64 @@
       <p>&copy; 2026 last8 by Kentaro Yamamoto. All rights reserved.</p>
     </div>
   </footer>
+  <script>
+  (function () {
+    var root = document.documentElement;
+    var KEY = 'last8-privacy-lang';
+    var secs = { ja: document.getElementById('ja'), en: document.getElementById('en') };
+    var links = document.querySelectorAll('.lang-switch a');
+    root.classList.add('js-lang');
+
+    function hashId() {
+      try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return location.hash.slice(1); }
+    }
+    function langOfHash() {
+      var id = hashId();
+      if (id === 'en' || id.indexOf('en-') === 0) return 'en';
+      if (id === 'ja') return 'ja';
+      var el = id && document.getElementById(id);
+      return el && secs.ja.contains(el) ? 'ja' : null;
+    }
+    function stored() {
+      try { var v = localStorage.getItem(KEY); return v === 'ja' || v === 'en' ? v : null; } catch (e) { return null; }
+    }
+    function browserLang() {
+      var l = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+      return /^ja/i.test(l) ? 'ja' : 'en';
+    }
+    function show(lang) {
+      root.lang = lang;
+      ['ja', 'en'].forEach(function (k) { secs[k].toggleAttribute('data-lang-hidden', k !== lang); });
+      links.forEach(function (a) {
+        if (a.getAttribute('href') === '#' + lang) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    }
+    function scrollToTarget() {
+      var id = hashId();
+      var el = id && id !== 'ja' && id !== 'en' && document.getElementById(id);
+      if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+    }
+    function fromHash() {
+      var l = langOfHash();
+      if (l) show(l);
+      scrollToTarget();
+    }
+
+    show(langOfHash() || stored() || browserLang());
+    if (langOfHash() && hashId() !== 'ja' && hashId() !== 'en') scrollToTarget();
+    window.addEventListener('hashchange', fromHash);
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var lang = a.getAttribute('href').slice(1);
+        try { localStorage.setItem(KEY, lang); } catch (err) {}
+        show(lang);
+        history.replaceState(null, '', '#' + lang);
+        window.scrollTo(0, 0);
+      });
+    });
+  })();
+  </script>
 </body>
 </html>

@@ -105,7 +105,7 @@
           <li><strong>アカウント登録は不要です。</strong>各アプリの中で、氏名・メールアドレス・電話番号などの入力を求めることはありません。</li>
           <li><strong>曲・音声・写真は、どこにも送信（アップロード）しません。</strong>各アプリは、それらを端末の中で読み取り、再生や処理をするだけです。曲名・ファイル名・フォルダ名・保存場所（パス）も送信しません。</li>
           <li><strong>Last8 が運営するサーバーへデータを送信する機能はありません。</strong>各アプリが外部へ送信するのは、Google の Firebase への使用状況データとクラッシュレポートだけです（次の項目のとおり）。</li>
-          <li><strong>BeBeat.・BounceDeck・プレプレプレイヤーは、アプリの改善のため、初期設定では使用状況データ（Firebase Analytics）を Google の Firebase へ送信します。</strong>BounceDeck とプレプレプレイヤーは、クラッシュレポート（Firebase Crashlytics）も送信します。NoteCheck はどちらも送信しません。送信する内容は「3. 使用状況データとクラッシュレポートの送信」と「6. アプリごとの取り扱い」に記載しています。送信するアプリでは、設定からいつでもオフにできます。</li>
+          <li><strong>各アプリは、アプリの改善のため、初期設定では使用状況データ（Firebase Analytics）を Google の Firebase へ送信します。</strong>BounceDeck とプレプレプレイヤーは、クラッシュレポート（Firebase Crashlytics）も送信します。BeBeat. と NoteCheck はクラッシュレポートを送信しません。送信する内容は「3. 使用状況データとクラッシュレポートの送信」と「6. アプリごとの取り扱い」に記載しています。送信するアプリでは、設定からいつでもオフにできます。</li>
           <li>広告は表示しません。広告識別子（iOS の IDFA、Android の広告 ID）は使いません。トラッキングは行わず、App Tracking Transparency（ATT）の許可を求めることもありません。</li>
         </ul>
         <h3 id="data-sent">2. アプリごとの送信の一覧</h3>
@@ -116,7 +116,7 @@
             </thead>
             <tbody>
               <tr><td>BeBeat.</td><td>送信します（オフにできます）</td><td>送信しません</td></tr>
-              <tr><td>NoteCheck</td><td>送信しません</td><td>送信しません</td></tr>
+              <tr><td>NoteCheck</td><td>送信します（オフにできます）</td><td>送信しません</td></tr>
               <tr><td>BounceDeck</td><td>送信します（オフにできます）</td><td>送信します（オフにできます）</td></tr>
               <tr><td>プレプレプレイヤー</td><td>送信します（オフにできます）</td><td>送信します（オフにできます）</td></tr>
             </tbody>
@@ -138,7 +138,7 @@
         <p><strong>クラッシュレポート（Firebase Crashlytics）</strong></p>
         <p>BounceDeck とプレプレプレイヤーは、不具合を直すためにクラッシュレポートを送信します。アプリが予期せず終了したときや、想定外のエラーが起きたときに、エラーの内容と起きた箇所（スタックトレース）、機種や OS のバージョンなどの端末の状態、アプリのインストールごとに Crashlytics が生成する識別子を送信します。エラーの内容に含まれるファイルやフォルダの場所（パス）は、送信する前に取り除きます。</p>
         <p><strong>オフにする方法</strong></p>
-        <p>送信するアプリ（BeBeat.・BounceDeck・プレプレプレイヤー）の設定で、使用状況データの送信の項目（BeBeat. は「Share usage data」、BounceDeck とプレプレプレイヤーは「使用状況データを送る」）をオフにしてください。設定の開き方と、英語の表示での項目の名前は、6 に記載のとおりです。初期設定ではオンです。オフの間は、使用状況データもクラッシュレポートも送信しません。オフにしても、すでに送信したデータは削除されません。</p>
+        <p>各アプリの設定で、使用状況データの送信の項目（BeBeat. と NoteCheck は「Share usage data」、BounceDeck とプレプレプレイヤーは「使用状況データを送る」）をオフにしてください。設定の開き方と、英語の表示での項目の名前は、6 に記載のとおりです。初期設定ではオンです。オフの間は、使用状況データもクラッシュレポートも送信しません。オフにしても、すでに送信したデータは削除されません。</p>
         <p><strong>保存期間と保存場所</strong></p>
         <p>使用状況データのうち、イベント単位のデータは、Google アナリティクスの設定で保存期間を 2 か月にしています。集計済みのレポートは、それより長く残ることがあります。クラッシュレポートは 90 日間保存されます。データは、米国など日本国外にある Google のサーバーで処理される場合があります。詳しくは <a href="https://firebase.google.com/support/privacy">Firebase のプライバシー情報</a> および <a href="https://policies.google.com/privacy">Google プライバシーポリシー</a> をご覧ください。</p>
         <h3 id="device-data">4. 端末内に保存するデータと削除</h3>
@@ -180,15 +180,26 @@
           <h3>NoteCheck</h3>
           <p class="lead">ステージ前に音程を確かめるためのアプリです（iPhone・Android）。</p>
           <ul>
-            <li><strong>使う SDK</strong>：Firebase は使いません。</li>
-            <li><strong>送信するデータ</strong>：ありません。ネットワークを使う機能はありません。</li>
+            <li><strong>使う SDK</strong>：Firebase Analytics（使用状況データ）。Firebase Crashlytics は使いません。</li>
+            <li><strong>送信するイベント</strong>
+              <ul>
+                <li>初めて音を鳴らしたこと</li>
+                <li>アプリを開いてから最初に音を鳴らしたこと（音名ボタンと鍵盤のどちらか、Sustain のオン・オフ）</li>
+                <li>2 日目以降に音を鳴らしたこと（何日目か、前に音を鳴らした日から何日空いたか）</li>
+                <li>アプリを閉じたときの使い方のまとめ（音を鳴らした回数、そのうち音名ボタン・鍵盤・Sustain で鳴らした回数、鳴らした音名の種類の数、いちばん低い音といちばん高い音、オクターブを切り替えた回数、最初の音から最後の音までの秒数）</li>
+                <li>レビュー依頼の条件を満たしたこと（音を鳴らした日数）と、レビュー依頼を呼び出したこと</li>
+              </ul>
+            </li>
+            <li><strong>送信しないデータ</strong>：鳴らした音の順番、音声</li>
             <li><strong>端末内に保存するデータ</strong>
               <ul>
                 <li>選んだオクターブ</li>
                 <li>レビュー依頼のための記録（アプリを使った日数、最後に使った日、最後にレビューを依頼した日時）</li>
+                <li>「Share usage data」のオン・オフ</li>
               </ul>
             </li>
             <li><strong>使う権限</strong>：ありません（マイクは使いません）。</li>
+            <li><strong>オフにする方法</strong>：メイン画面右上の歯車アイコンから設定を開き、「Share usage data」をオフにしてください。アプリを再インストールすると、初期設定（オン）に戻ります。</li>
           </ul>
         </div>
 
@@ -288,7 +299,7 @@
           <li><strong>No account is needed.</strong> The Apps never ask you to enter your name, email address, or phone number.</li>
           <li><strong>The Apps never upload or send your songs, audio, or photos.</strong> They only read, play, and process them on your device. Song titles, file names, folder names, and paths are never sent either.</li>
           <li><strong>The Apps never send data to any server run by Last8.</strong> The only data the Apps send is the usage statistics and crash reports sent to Google Firebase.</li>
-          <li><strong>BeBeat., BounceDeck, and PlePlePlayer send usage statistics (Firebase Analytics) to Google Firebase by default, to help improve them.</strong> BounceDeck and PlePlePlayer also send crash reports (Firebase Crashlytics). NoteCheck sends neither. Section 3 and each App's entry in Section 6 list what is sent. In the Apps that send data, you can turn this off in Settings at any time.</li>
+          <li><strong>The Apps send usage statistics (Firebase Analytics) to Google Firebase by default, to help improve them.</strong> BounceDeck and PlePlePlayer also send crash reports (Firebase Crashlytics). BeBeat. and NoteCheck do not send crash reports. Section 3 and each App's entry in Section 6 list what is sent. In the Apps that send data, you can turn this off in Settings at any time.</li>
           <li>The Apps show no ads and do not use advertising identifiers (the IDFA on iOS or the advertising ID on Android). They do not track you and do not ask for App Tracking Transparency (ATT) permission.</li>
         </ul>
         <h3 id="en-data-sent">2. What Each App Sends</h3>
@@ -299,7 +310,7 @@
             </thead>
             <tbody>
               <tr><td>BeBeat.</td><td>Yes (can be turned off)</td><td>No</td></tr>
-              <tr><td>NoteCheck</td><td>No</td><td>No</td></tr>
+              <tr><td>NoteCheck</td><td>Yes (can be turned off)</td><td>No</td></tr>
               <tr><td>BounceDeck</td><td>Yes (can be turned off)</td><td>Yes (can be turned off)</td></tr>
               <tr><td>PlePlePlayer</td><td>Yes (can be turned off)</td><td>Yes (can be turned off)</td></tr>
             </tbody>
@@ -321,7 +332,7 @@
         <p><strong>Crash reports (Firebase Crashlytics)</strong></p>
         <p>BounceDeck and PlePlePlayer send crash reports to help us find and fix bugs. When an App crashes or encounters a serious unexpected error, a crash report is sent with the error message and stack trace, device model, OS version, basic device state (such as free memory and disk space), and an ID that Crashlytics generates for each installation of the App. File and folder paths are removed from error messages before sending.</p>
         <p><strong>How to turn it off</strong></p>
-        <p>In the Apps that send data (BeBeat., BounceDeck, and PlePlePlayer), turn off "Share usage data" or "Send usage data" in Settings. BeBeat. and BounceDeck show "Share usage data"; PlePlePlayer shows "Send usage data". Each App's entry in Section 6 tells you how to open Settings. It is on by default. While it is off, neither usage statistics nor crash reports are sent. Turning it off does not delete data that has already been sent.</p>
+        <p>In each App, turn off "Share usage data" or "Send usage data" in Settings. BeBeat., NoteCheck, and BounceDeck show "Share usage data"; PlePlePlayer shows "Send usage data". Each App's entry in Section 6 tells you how to open Settings. It is on by default. While it is off, neither usage statistics nor crash reports are sent. Turning it off does not delete data that has already been sent.</p>
         <p><strong>Data retention and transfers</strong></p>
         <p>Event-level usage statistics are kept for 2 months (the data retention period set in Google Analytics); aggregated reports may be kept longer. Crash reports are kept for 90 days. Google may process this data on servers outside Japan, including in the United States. For details, see <a href="https://firebase.google.com/support/privacy">Firebase's privacy information</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
         <h3 id="en-device-data">4. Data Stored on Your Device</h3>
@@ -363,15 +374,26 @@
           <h3>NoteCheck</h3>
           <p class="lead">An app for checking notes and pitches right before you go on stage (iPhone and Android).</p>
           <ul>
-            <li><strong>SDKs used</strong>: none for analytics (Firebase is not used).</li>
-            <li><strong>Events sent</strong>: none. The App does not send anything over the network.</li>
+            <li><strong>SDKs used</strong>: Firebase Analytics (usage statistics). Firebase Crashlytics is not used.</li>
+            <li><strong>Events sent</strong>
+              <ul>
+                <li>The first time you play a note</li>
+                <li>The first note you play after opening the App (whether you used a note button or the keyboard, and whether Sustain was on)</li>
+                <li>Playing a note on a second or later day (which day it is, and how many days since you last played a note)</li>
+                <li>A summary when you leave the App (how many notes you played, how many of them with note buttons, the keyboard, and Sustain, how many different note names, the lowest and highest notes, how many times you changed the octave, and the seconds from the first note to the last)</li>
+                <li>That the conditions for a review request were met (the number of days you played notes), and that a review request was made</li>
+              </ul>
+            </li>
+            <li><strong>Not sent</strong>: the order of the notes you play, audio</li>
             <li><strong>Stored on your device</strong>
               <ul>
                 <li>The octave you selected</li>
                 <li>Review prompt history (how many days you used the App, the last day you used it, and when the App last asked for a review)</li>
+                <li>Whether "Share usage data" is on</li>
               </ul>
             </li>
             <li><strong>Permissions</strong>: none (the App does not use the microphone)</li>
+            <li><strong>How to turn it off</strong>: Tap the gear icon at the top right of the main screen to open Settings, then turn off "Share usage data". Reinstalling the App resets the setting to its default (on).</li>
           </ul>
         </div>
 

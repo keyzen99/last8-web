@@ -57,6 +57,7 @@
     .app-bebeat h3 { color: #4A9EF7; }
     .app-notecheck h3 { color: #00D4AA; }
     .app-bouncedeck h3, .app-pleple h3 { color: var(--accent); }
+    .app-prompterjumbo h3 { color: var(--accent); }
     .effective { margin-top: 32px; }
     footer { border-top: 1px solid var(--border); padding: 40px 0; text-align: center; font-size: 13px; color: var(--text-muted); }
     footer a { color: var(--text-muted); text-decoration: none; }
@@ -74,6 +75,7 @@
         <a href="/notecheck/">NoteCheck</a>
         <a href="/privacy/#bouncedeck">BounceDeck</a>
         <a href="/privacy/#pleple">プレプレプレイヤー</a>
+        <a href="/privacy/#prompterjumbo">PrompterJumbo</a>
       </nav>
     </div>
   </header>
@@ -81,7 +83,7 @@
   <main>
     <div class="container">
       <h1>Privacy Policy / プライバシーポリシー</h1>
-      <p class="updated">制定日 / Effective date: 2026年12月8日 / December 8, 2026<br>改定日 / Last updated: 2026年12月16日 / December 16, 2026</p>
+      <p class="updated">制定日 / Effective date: 2026年12月8日 / December 8, 2026<br>改定日 / Last updated: 2026年12月17日 / December 17, 2026</p>
 
       <div class="lang-switch">
         <a href="#ja">日本語</a>
@@ -98,14 +100,15 @@
           <li><a href="#notecheck">NoteCheck</a></li>
           <li><a href="#bouncedeck">BounceDeck</a>（BounceDeck: Rough Mix Player）</li>
           <li><a href="#pleple">プレプレプレイヤー</a>（英語名 PlePlePlayer）</li>
+          <li><a href="#prompterjumbo">PrompterJumbo</a></li>
         </ul>
         <p>6 はアプリごとの内容で、それ以外（1〜5・7〜9）は各アプリに共通する内容です。両者が食い違う場合は、6 の記載が優先されます。</p>
         <h3 id="summary">1. 概要</h3>
         <ul>
           <li><strong>アカウント登録は不要です。</strong>各アプリの中で、氏名・メールアドレス・電話番号などの入力を求めることはありません。</li>
-          <li><strong>曲・音声・写真は、どこにも送信（アップロード）しません。</strong>各アプリは、それらを端末の中で読み取り、再生や処理をするだけです。曲名・ファイル名・フォルダ名・保存場所（パス）も送信しません。</li>
+          <li><strong>曲・歌詞・音声・写真は、どこにも送信（アップロード）しません。</strong>各アプリは、それらを端末の中で読み取り、再生や処理をするだけです。曲名・ファイル名・フォルダ名・保存場所（パス）も送信しません。</li>
           <li><strong>Last8 が運営するサーバーへデータを送信する機能はありません。</strong>各アプリが外部へ送信するのは、Google の Firebase への使用状況データとクラッシュレポートだけです（次の項目のとおり）。</li>
-          <li><strong>各アプリは、アプリの改善のため、初期設定では使用状況データ（Firebase Analytics）を Google の Firebase へ送信します。</strong>NoteCheck、BounceDeck、プレプレプレイヤーは、クラッシュレポート（Firebase Crashlytics）も送信します。BeBeat. はクラッシュレポートを送信しません。送信する内容は「3. 使用状況データとクラッシュレポートの送信」と「6. アプリごとの取り扱い」に記載しています。送信するアプリでは、設定からいつでもオフにできます。</li>
+          <li><strong>各アプリは、アプリの改善のため、初期設定では使用状況データ（Firebase Analytics）を Google の Firebase へ送信します。</strong>NoteCheck、BounceDeck、プレプレプレイヤー、PrompterJumbo は、クラッシュレポート（Firebase Crashlytics）も送信します。BeBeat. はクラッシュレポートを送信しません。送信する内容は「3. 使用状況データとクラッシュレポートの送信」と「6. アプリごとの取り扱い」に記載しています。送信するアプリでは、設定からいつでもオフにできます。</li>
           <li>広告は表示しません。広告識別子（iOS の IDFA、Android の広告 ID）は使いません。トラッキングは行わず、App Tracking Transparency（ATT）の許可を求めることもありません。</li>
         </ul>
         <h3 id="data-sent">2. アプリごとの送信の一覧</h3>
@@ -119,6 +122,7 @@
               <tr><td>NoteCheck</td><td>送信します（オフにできます）</td><td>送信します（オフにできます）</td></tr>
               <tr><td>BounceDeck</td><td>送信します（オフにできます）</td><td>送信します（オフにできます）</td></tr>
               <tr><td>プレプレプレイヤー</td><td>送信します（オフにできます）</td><td>送信します（オフにできます）</td></tr>
+              <tr><td>PrompterJumbo</td><td>送信します（オフにできます）</td><td>送信します（オフにできます）</td></tr>
             </tbody>
           </table>
         </div>
@@ -136,9 +140,9 @@
         </ul>
         <p>自動で収集される項目の詳細は <a href="https://support.google.com/analytics/answer/9234069">Google のヘルプ</a> をご覧ください。</p>
         <p><strong>クラッシュレポート（Firebase Crashlytics）</strong></p>
-        <p>NoteCheck、BounceDeck、プレプレプレイヤーは、不具合を直すためにクラッシュレポートを送信します。アプリが予期せず終了したときや、想定外のエラーが起きたときに、エラーの内容と起きた箇所（スタックトレース）、機種や OS のバージョンなどの端末の状態、アプリのインストールごとに Crashlytics が生成する識別子を送信します。端末内のファイルを扱う BounceDeck とプレプレプレイヤーでは、エラーの内容に含まれるファイルやフォルダの場所（パス）を、送信する前に取り除きます。</p>
+        <p>NoteCheck、BounceDeck、プレプレプレイヤー、PrompterJumbo は、不具合を直すためにクラッシュレポートを送信します。アプリが予期せず終了したときや、想定外のエラーが起きたときに、エラーの内容と起きた箇所（スタックトレース）、機種や OS のバージョンなどの端末の状態、アプリのインストールごとに Crashlytics が生成する識別子を送信します。端末内のファイルを扱う BounceDeck とプレプレプレイヤーでは、エラーの内容に含まれるファイルやフォルダの場所（パス）を、送信する前に取り除きます。</p>
         <p><strong>オフにする方法</strong></p>
-        <p>各アプリの設定で、使用状況データの送信の項目（BeBeat. と NoteCheck は「Share usage data」、BounceDeck とプレプレプレイヤーは「使用状況データを送る」）をオフにしてください。設定の開き方と、英語の表示での項目の名前は、6 に記載のとおりです。初期設定ではオンです。オフの間は、使用状況データもクラッシュレポートも送信しません。オフにしても、すでに送信したデータは削除されません。</p>
+        <p>各アプリの設定で、使用状況データの送信の項目（BeBeat. と NoteCheck は「Share usage data」、BounceDeck、プレプレプレイヤー、PrompterJumbo は「使用状況データを送る」）をオフにしてください。設定の開き方と、英語の表示での項目の名前は、6 に記載のとおりです。初期設定ではオンです。オフの間は、使用状況データもクラッシュレポートも送信しません。オフにしても、すでに送信したデータは削除されません。</p>
         <p><strong>保存期間と保存場所</strong></p>
         <p>使用状況データのうち、イベント単位のデータは、Google アナリティクスの設定で保存期間を 2 か月にしています。集計済みのレポートは、それより長く残ることがあります。クラッシュレポートは 90 日間保存されます。データは、米国など日本国外にある Google のサーバーで処理される場合があります。詳しくは <a href="https://firebase.google.com/support/privacy">Firebase のプライバシー情報</a> および <a href="https://policies.google.com/privacy">Google プライバシーポリシー</a> をご覧ください。</p>
         <h3 id="device-data">4. 端末内に保存するデータと削除</h3>
@@ -252,7 +256,7 @@
             <li><strong>送信しないデータ</strong>：曲（音声）、曲名・アーティスト名・アルバム名、ファイル名、フォルダ名、保存場所（パス）、ジャケットや写真、曲から切り取った音、マイ着せかえの名前。曲や着せかえを他の人と共有する機能はありません。</li>
             <li><strong>端末内に保存するデータ</strong>
               <ul>
-                <li>選んだフォルダ（次回も同じフォルダを開くための情報）</li>
+                <li>覚えたフォルダ（複数。フォルダの名前、上に留めたか、最後に開いた日時、次回も開くための情報）と、最後に開いていたフォルダ</li>
                 <li>アプリの設定（着せかえの選択、「効果音をオフ」と「使用状況データを送る」のオン・オフ）</li>
                 <li>マイ着せかえ（名前、背景・色・ボタンなどの設定）</li>
                 <li>背景に使う写真（写真ライブラリから選んだ写真、または曲のジャケットや同じフォルダにある画像を、アプリの中にコピーしたもの）</li>
@@ -263,6 +267,30 @@
             </li>
             <li><strong>使う権限</strong>：ありません。背景に使う写真は、iPhone 標準の写真の選択画面から選びます。アプリに渡るのはお客様が選んだ写真だけで、アプリが写真ライブラリ全体を読み取ることはありません。選んだ写真は縮小してアプリの中にコピーし、背景の表示にだけ使います。</li>
             <li><strong>オフにする方法</strong>：ホーム（フォルダの一覧）右上の「設定」ボタン（または再生画面右上の「メニュー」ボタン）から設定を開き、「使用状況データを送る」（英語の表示では「Send usage data」）をオフにしてください。</li>
+          </ul>
+        </div>
+
+        <div class="app-section app-prompterjumbo" id="prompterjumbo">
+          <h3>PrompterJumbo</h3>
+          <p class="lead">歌う人のための歌詞プロンプターです（iPhone）。歌詞とコードをメモのように書き、ステージでは大きな文字で表示して、自動でスクロールします。</p>
+          <ul>
+            <li><strong>使う SDK</strong>：Firebase Analytics（使用状況データ）、Firebase Crashlytics（クラッシュレポート）</li>
+            <li><strong>送信するイベント</strong>
+              <ul>
+                <li>曲を書き始めたこと（歌詞のある曲の 1 曲目かどうか）</li>
+                <li>「見る」（ステージの表示）を開いたこと（曲の一覧から開いたか、書く画面から開いたか）</li>
+                <li>自動スクロールを始めたこと（BPM、1 画面あたりの小節数）</li>
+              </ul>
+            </li>
+            <li><strong>送信しないデータ</strong>：歌詞、曲名、キー、メモ</li>
+            <li><strong>端末内に保存するデータ</strong>
+              <ul>
+                <li>曲（曲名、歌詞とメモ、BPM、キー、1 画面あたりの小節数、文字の大きさ、スクロールの速さ）</li>
+                <li>アプリの設定（「見る」でのメモの行の出し方、「使用状況データを送る」のオン・オフ）</li>
+              </ul>
+            </li>
+            <li><strong>使う権限</strong>：ありません。</li>
+            <li><strong>オフにする方法</strong>：曲の一覧（最初の画面）右上の歯車アイコンから設定を開き、「使用状況データを送る」（英語の表示では「Share usage data」）をオフにしてください。</li>
           </ul>
         </div>
 
@@ -277,7 +305,7 @@
         </ul>
         <h3 id="changes">9. ポリシーの変更</h3>
         <p>本ポリシーは、アプリや機能の追加、法令の変更などに応じて変更することがあります。重要な変更がある場合は、本ページまたは各アプリのストアページでお知らせします。変更後の本ポリシーは、本ページに掲載した時点から効力を生じます。</p>
-        <p class="effective"><strong>制定日</strong>：2026年12月8日　<strong>改定日</strong>：2026年12月16日</p>
+        <p class="effective"><strong>制定日</strong>：2026年12月8日　<strong>改定日</strong>：2026年12月17日</p>
       </section>
 
       <hr class="lang-sep">
@@ -292,6 +320,7 @@
           <li><a href="#en-notecheck">NoteCheck</a></li>
           <li><a href="#en-bouncedeck">BounceDeck</a> (BounceDeck: Rough Mix Player)</li>
           <li><a href="#en-pleple">PlePlePlayer</a> (プレプレプレイヤー in Japanese)</li>
+          <li><a href="#en-prompterjumbo">PrompterJumbo</a></li>
         </ul>
         <p>Section 6 covers each App; all other sections (1–5 and 7–9) apply to all of the Apps. If they conflict, Section 6 applies.</p>
         <h3 id="en-summary">1. Summary</h3>
@@ -299,7 +328,7 @@
           <li><strong>No account is needed.</strong> The Apps never ask you to enter your name, email address, or phone number.</li>
           <li><strong>The Apps never upload or send your songs, audio, or photos.</strong> They only read, play, and process them on your device. Song titles, file names, folder names, and paths are never sent either.</li>
           <li><strong>The Apps never send data to any server run by Last8.</strong> The only data the Apps send is the usage statistics and crash reports sent to Google Firebase.</li>
-          <li><strong>The Apps send usage statistics (Firebase Analytics) to Google Firebase by default, to help improve them.</strong> NoteCheck, BounceDeck, and PlePlePlayer also send crash reports (Firebase Crashlytics). BeBeat. does not send crash reports. Section 3 and each App's entry in Section 6 list what is sent. In the Apps that send data, you can turn this off in Settings at any time.</li>
+          <li><strong>The Apps send usage statistics (Firebase Analytics) to Google Firebase by default, to help improve them.</strong> NoteCheck, BounceDeck, PlePlePlayer, and PrompterJumbo also send crash reports (Firebase Crashlytics). BeBeat. does not send crash reports. Section 3 and each App's entry in Section 6 list what is sent. In the Apps that send data, you can turn this off in Settings at any time.</li>
           <li>The Apps show no ads and do not use advertising identifiers (the IDFA on iOS or the advertising ID on Android). They do not track you and do not ask for App Tracking Transparency (ATT) permission.</li>
         </ul>
         <h3 id="en-data-sent">2. What Each App Sends</h3>
@@ -313,6 +342,7 @@
               <tr><td>NoteCheck</td><td>Yes (can be turned off)</td><td>Yes (can be turned off)</td></tr>
               <tr><td>BounceDeck</td><td>Yes (can be turned off)</td><td>Yes (can be turned off)</td></tr>
               <tr><td>PlePlePlayer</td><td>Yes (can be turned off)</td><td>Yes (can be turned off)</td></tr>
+              <tr><td>PrompterJumbo</td><td>Yes (can be turned off)</td><td>Yes (can be turned off)</td></tr>
             </tbody>
           </table>
         </div>
@@ -330,9 +360,9 @@
         </ul>
         <p>See <a href="https://support.google.com/analytics/answer/9234069">Google's help page</a> for details of what is collected automatically.</p>
         <p><strong>Crash reports (Firebase Crashlytics)</strong></p>
-        <p>NoteCheck, BounceDeck, and PlePlePlayer send crash reports to help us find and fix bugs. When an App crashes or encounters a serious unexpected error, a crash report is sent with the error message and stack trace, device model, OS version, basic device state (such as free memory and disk space), and an ID that Crashlytics generates for each installation of the App. BounceDeck and PlePlePlayer, which work with files on your device, remove file and folder paths from error messages before sending.</p>
+        <p>NoteCheck, BounceDeck, PlePlePlayer, and PrompterJumbo send crash reports to help us find and fix bugs. When an App crashes or encounters a serious unexpected error, a crash report is sent with the error message and stack trace, device model, OS version, basic device state (such as free memory and disk space), and an ID that Crashlytics generates for each installation of the App. BounceDeck and PlePlePlayer, which work with files on your device, remove file and folder paths from error messages before sending.</p>
         <p><strong>How to turn it off</strong></p>
-        <p>In each App, turn off "Share usage data" or "Send usage data" in Settings. BeBeat., NoteCheck, and BounceDeck show "Share usage data"; PlePlePlayer shows "Send usage data". Each App's entry in Section 6 tells you how to open Settings. It is on by default. While it is off, neither usage statistics nor crash reports are sent. Turning it off does not delete data that has already been sent.</p>
+        <p>In each App, turn off "Share usage data" or "Send usage data" in Settings. BeBeat., NoteCheck, BounceDeck, and PrompterJumbo show "Share usage data"; PlePlePlayer shows "Send usage data". Each App's entry in Section 6 tells you how to open Settings. It is on by default. While it is off, neither usage statistics nor crash reports are sent. Turning it off does not delete data that has already been sent.</p>
         <p><strong>Data retention and transfers</strong></p>
         <p>Event-level usage statistics are kept for 2 months (the data retention period set in Google Analytics); aggregated reports may be kept longer. Crash reports are kept for 90 days. Google may process this data on servers outside Japan, including in the United States. For details, see <a href="https://firebase.google.com/support/privacy">Firebase's privacy information</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
         <h3 id="en-device-data">4. Data Stored on Your Device</h3>
@@ -446,7 +476,7 @@
             <li><strong>Not sent</strong>: songs (audio), song titles, artist and album names, file names, folder names, paths, cover art and photos, clips you cut from songs, and the names of your themes. The App has no features for sharing songs or themes with other people.</li>
             <li><strong>Stored on your device</strong>
               <ul>
-                <li>The folder you chose (information used to reopen it next time)</li>
+                <li>The folders the App remembers (several; each folder's name, whether you pinned it, when you last opened it, and information used to reopen it next time), and the folder you had open last</li>
                 <li>App settings (your theme choice, and whether "Turn off sound effects" and "Send usage data" are on)</li>
                 <li>Your own themes (name and settings such as background, colors, and buttons)</li>
                 <li>Background images (photos you pick from your photo library, or cover art and images from the same folder, copied into the App)</li>
@@ -457,6 +487,30 @@
             </li>
             <li><strong>Permissions</strong>: none. You pick background photos with the standard iPhone photo picker. Only the photo you pick is passed to the App; the App has no access to the rest of your photo library. The picked photo is resized, copied into the App, and used only as a background.</li>
             <li><strong>How to turn it off</strong>: Open Settings with the "Settings" button at the top right of the App's home screen, the folder list (or the "Menu" button at the top right of the player screen), and turn off "Send usage data".</li>
+          </ul>
+        </div>
+
+        <div class="app-section app-prompterjumbo" id="en-prompterjumbo">
+          <h3>PrompterJumbo</h3>
+          <p class="lead">A lyrics prompter for singers (iPhone). You write lyrics and chords like a memo, and on stage the App shows them in very large type and scrolls automatically.</p>
+          <ul>
+            <li><strong>SDKs used</strong>: Firebase Analytics (usage statistics) and Firebase Crashlytics (crash reports)</li>
+            <li><strong>Events sent</strong>
+              <ul>
+                <li>Starting to write a song (whether it is the first song with lyrics)</li>
+                <li>Opening the stage view (whether you opened it from the song list or from the editing screen)</li>
+                <li>Starting auto-scroll (BPM, number of bars per screen)</li>
+              </ul>
+            </li>
+            <li><strong>Not sent</strong>: lyrics, song titles, keys, and memos</li>
+            <li><strong>Stored on your device</strong>
+              <ul>
+                <li>Your songs (title, lyrics and memos, BPM, key, bars per screen, text size, and scroll speed)</li>
+                <li>App settings (how memo lines are shown on stage, and whether "Share usage data" is on)</li>
+              </ul>
+            </li>
+            <li><strong>Permissions</strong>: none.</li>
+            <li><strong>How to turn it off</strong>: Tap the gear icon at the top right of the song list (the first screen) to open Settings, then turn off "Share usage data".</li>
           </ul>
         </div>
 
@@ -471,7 +525,7 @@
         </ul>
         <h3 id="en-changes">9. Changes to This Policy</h3>
         <p>We may update this Policy when we add apps or features or when laws change. We will announce significant changes on this page or on the Apps' store listings. Changes take effect when posted on this page.</p>
-        <p class="effective"><strong>Effective date</strong>: December 8, 2026 / <strong>Last updated</strong>: December 16, 2026</p>
+        <p class="effective"><strong>Effective date</strong>: December 8, 2026 / <strong>Last updated</strong>: December 17, 2026</p>
       </section>
     </div>
   </main>
@@ -483,6 +537,7 @@
         <a href="/notecheck/">NoteCheck</a>
         <a href="/privacy/#bouncedeck">BounceDeck</a>
         <a href="/privacy/#pleple">プレプレプレイヤー</a>
+        <a href="/privacy/#prompterjumbo">PrompterJumbo</a>
         <a href="/privacy/">プライバシーポリシー</a>
         <a href="https://forms.gle/aN37YC6E6BJyTHUA7">お問い合わせ</a>
       </div>

@@ -105,7 +105,7 @@
           <li><strong>アカウント登録は不要です。</strong>各アプリの中で、氏名・メールアドレス・電話番号などの入力を求めることはありません。</li>
           <li><strong>曲・音声・写真は、どこにも送信（アップロード）しません。</strong>各アプリは、それらを端末の中で読み取り、再生や処理をするだけです。曲名・ファイル名・フォルダ名・保存場所（パス）も送信しません。</li>
           <li><strong>Last8 が運営するサーバーへデータを送信する機能はありません。</strong>各アプリが外部へ送信するのは、Google の Firebase への使用状況データとクラッシュレポートだけです（次の項目のとおり）。</li>
-          <li><strong>各アプリは、アプリの改善のため、初期設定では使用状況データ（Firebase Analytics）を Google の Firebase へ送信します。</strong>BounceDeck とプレプレプレイヤーは、クラッシュレポート（Firebase Crashlytics）も送信します。BeBeat. と NoteCheck はクラッシュレポートを送信しません。送信する内容は「3. 使用状況データとクラッシュレポートの送信」と「6. アプリごとの取り扱い」に記載しています。送信するアプリでは、設定からいつでもオフにできます。</li>
+          <li><strong>各アプリは、アプリの改善のため、初期設定では使用状況データ（Firebase Analytics）を Google の Firebase へ送信します。</strong>NoteCheck、BounceDeck、プレプレプレイヤーは、クラッシュレポート（Firebase Crashlytics）も送信します。BeBeat. はクラッシュレポートを送信しません。送信する内容は「3. 使用状況データとクラッシュレポートの送信」と「6. アプリごとの取り扱い」に記載しています。送信するアプリでは、設定からいつでもオフにできます。</li>
           <li>広告は表示しません。広告識別子（iOS の IDFA、Android の広告 ID）は使いません。トラッキングは行わず、App Tracking Transparency（ATT）の許可を求めることもありません。</li>
         </ul>
         <h3 id="data-sent">2. アプリごとの送信の一覧</h3>
@@ -116,7 +116,7 @@
             </thead>
             <tbody>
               <tr><td>BeBeat.</td><td>送信します（オフにできます）</td><td>送信しません</td></tr>
-              <tr><td>NoteCheck</td><td>送信します（オフにできます）</td><td>送信しません</td></tr>
+              <tr><td>NoteCheck</td><td>送信します（オフにできます）</td><td>送信します（オフにできます）</td></tr>
               <tr><td>BounceDeck</td><td>送信します（オフにできます）</td><td>送信します（オフにできます）</td></tr>
               <tr><td>プレプレプレイヤー</td><td>送信します（オフにできます）</td><td>送信します（オフにできます）</td></tr>
             </tbody>
@@ -136,7 +136,7 @@
         </ul>
         <p>自動で収集される項目の詳細は <a href="https://support.google.com/analytics/answer/9234069">Google のヘルプ</a> をご覧ください。</p>
         <p><strong>クラッシュレポート（Firebase Crashlytics）</strong></p>
-        <p>BounceDeck とプレプレプレイヤーは、不具合を直すためにクラッシュレポートを送信します。アプリが予期せず終了したときや、想定外のエラーが起きたときに、エラーの内容と起きた箇所（スタックトレース）、機種や OS のバージョンなどの端末の状態、アプリのインストールごとに Crashlytics が生成する識別子を送信します。エラーの内容に含まれるファイルやフォルダの場所（パス）は、送信する前に取り除きます。</p>
+        <p>NoteCheck、BounceDeck、プレプレプレイヤーは、不具合を直すためにクラッシュレポートを送信します。アプリが予期せず終了したときや、想定外のエラーが起きたときに、エラーの内容と起きた箇所（スタックトレース）、機種や OS のバージョンなどの端末の状態、アプリのインストールごとに Crashlytics が生成する識別子を送信します。端末内のファイルを扱う BounceDeck とプレプレプレイヤーでは、エラーの内容に含まれるファイルやフォルダの場所（パス）を、送信する前に取り除きます。</p>
         <p><strong>オフにする方法</strong></p>
         <p>各アプリの設定で、使用状況データの送信の項目（BeBeat. と NoteCheck は「Share usage data」、BounceDeck とプレプレプレイヤーは「使用状況データを送る」）をオフにしてください。設定の開き方と、英語の表示での項目の名前は、6 に記載のとおりです。初期設定ではオンです。オフの間は、使用状況データもクラッシュレポートも送信しません。オフにしても、すでに送信したデータは削除されません。</p>
         <p><strong>保存期間と保存場所</strong></p>
@@ -180,7 +180,7 @@
           <h3>NoteCheck</h3>
           <p class="lead">ステージ前に音程を確かめるためのアプリです（iPhone・Android）。</p>
           <ul>
-            <li><strong>使う SDK</strong>：Firebase Analytics（使用状況データ）。Firebase Crashlytics は使いません。</li>
+            <li><strong>使う SDK</strong>：Firebase Analytics（使用状況データ）、Firebase Crashlytics（クラッシュレポート）</li>
             <li><strong>送信するイベント</strong>
               <ul>
                 <li>初めて音を鳴らしたこと</li>
@@ -299,7 +299,7 @@
           <li><strong>No account is needed.</strong> The Apps never ask you to enter your name, email address, or phone number.</li>
           <li><strong>The Apps never upload or send your songs, audio, or photos.</strong> They only read, play, and process them on your device. Song titles, file names, folder names, and paths are never sent either.</li>
           <li><strong>The Apps never send data to any server run by Last8.</strong> The only data the Apps send is the usage statistics and crash reports sent to Google Firebase.</li>
-          <li><strong>The Apps send usage statistics (Firebase Analytics) to Google Firebase by default, to help improve them.</strong> BounceDeck and PlePlePlayer also send crash reports (Firebase Crashlytics). BeBeat. and NoteCheck do not send crash reports. Section 3 and each App's entry in Section 6 list what is sent. In the Apps that send data, you can turn this off in Settings at any time.</li>
+          <li><strong>The Apps send usage statistics (Firebase Analytics) to Google Firebase by default, to help improve them.</strong> NoteCheck, BounceDeck, and PlePlePlayer also send crash reports (Firebase Crashlytics). BeBeat. does not send crash reports. Section 3 and each App's entry in Section 6 list what is sent. In the Apps that send data, you can turn this off in Settings at any time.</li>
           <li>The Apps show no ads and do not use advertising identifiers (the IDFA on iOS or the advertising ID on Android). They do not track you and do not ask for App Tracking Transparency (ATT) permission.</li>
         </ul>
         <h3 id="en-data-sent">2. What Each App Sends</h3>
@@ -310,7 +310,7 @@
             </thead>
             <tbody>
               <tr><td>BeBeat.</td><td>Yes (can be turned off)</td><td>No</td></tr>
-              <tr><td>NoteCheck</td><td>Yes (can be turned off)</td><td>No</td></tr>
+              <tr><td>NoteCheck</td><td>Yes (can be turned off)</td><td>Yes (can be turned off)</td></tr>
               <tr><td>BounceDeck</td><td>Yes (can be turned off)</td><td>Yes (can be turned off)</td></tr>
               <tr><td>PlePlePlayer</td><td>Yes (can be turned off)</td><td>Yes (can be turned off)</td></tr>
             </tbody>
@@ -330,7 +330,7 @@
         </ul>
         <p>See <a href="https://support.google.com/analytics/answer/9234069">Google's help page</a> for details of what is collected automatically.</p>
         <p><strong>Crash reports (Firebase Crashlytics)</strong></p>
-        <p>BounceDeck and PlePlePlayer send crash reports to help us find and fix bugs. When an App crashes or encounters a serious unexpected error, a crash report is sent with the error message and stack trace, device model, OS version, basic device state (such as free memory and disk space), and an ID that Crashlytics generates for each installation of the App. File and folder paths are removed from error messages before sending.</p>
+        <p>NoteCheck, BounceDeck, and PlePlePlayer send crash reports to help us find and fix bugs. When an App crashes or encounters a serious unexpected error, a crash report is sent with the error message and stack trace, device model, OS version, basic device state (such as free memory and disk space), and an ID that Crashlytics generates for each installation of the App. BounceDeck and PlePlePlayer, which work with files on your device, remove file and folder paths from error messages before sending.</p>
         <p><strong>How to turn it off</strong></p>
         <p>In each App, turn off "Share usage data" or "Send usage data" in Settings. BeBeat., NoteCheck, and BounceDeck show "Share usage data"; PlePlePlayer shows "Send usage data". Each App's entry in Section 6 tells you how to open Settings. It is on by default. While it is off, neither usage statistics nor crash reports are sent. Turning it off does not delete data that has already been sent.</p>
         <p><strong>Data retention and transfers</strong></p>
@@ -374,7 +374,7 @@
           <h3>NoteCheck</h3>
           <p class="lead">An app for checking notes and pitches right before you go on stage (iPhone and Android).</p>
           <ul>
-            <li><strong>SDKs used</strong>: Firebase Analytics (usage statistics). Firebase Crashlytics is not used.</li>
+            <li><strong>SDKs used</strong>: Firebase Analytics (usage statistics) and Firebase Crashlytics (crash reports)</li>
             <li><strong>Events sent</strong>
               <ul>
                 <li>The first time you play a note</li>

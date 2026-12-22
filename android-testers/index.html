@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Android 版のテスター募集 | Android testers wanted — last8</title>
+  <meta name="description" content="BeBeat. と NoteCheck の Android 版のテスターを募集しています / Android testers wanted for BeBeat. and NoteCheck">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://last8.jp/android-testers/">
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-card: #161b22;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --accent: #58a6ff;
+      --border: #30363d;
+      --max-w: 720px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", Helvetica, Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.8; min-height: 100vh;
+    }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+    header { padding: 20px 0; border-bottom: 1px solid var(--border); }
+    header .container { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 20px; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+    nav a { color: var(--text-muted); text-decoration: none; font-size: 14px; margin-left: 24px; }
+    nav a:hover { color: var(--text); }
+    main { padding: 60px 0 80px; }
+    h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .updated { color: var(--text-muted); font-size: 14px; margin-bottom: 48px; }
+    h2 { font-size: 22px; font-weight: 700; margin: 48px 0 16px; color: var(--accent); }
+    h3 { font-size: 17px; font-weight: 600; margin: 28px 0 8px; }
+    p, li { font-size: 15px; color: var(--text-muted); line-height: 1.8; }
+    p + p { margin-top: 8px; }
+    ul, ol { padding-left: 20px; margin: 8px 0; }
+    li + li { margin-top: 8px; }
+    li ul { margin: 4px 0; }
+    strong { color: var(--text); }
+    a { color: var(--accent); }
+    hr { border: none; border-top: 1px solid var(--border); margin: 56px 0; }
+    [id] { scroll-margin-top: 16px; }
+    .lang-switch { display: flex; gap: 16px; margin-bottom: 32px; font-size: 14px; }
+    .lang-switch a[aria-current="true"] { color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+    html.js-lang [data-lang-hidden], html.js-lang .lang-sep { display: none; }
+    .app-index { margin: 8px 0 24px; }
+    .table-wrap { overflow-x: auto; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; color: var(--text-muted); }
+    th { color: var(--text); background: var(--bg-card); font-weight: 600; }
+    td:first-child { color: var(--text); white-space: nowrap; }
+    .app-section { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 32px; margin: 32px 0; }
+    .app-section h3 { margin-top: 0; font-size: 20px; }
+    .app-section .lead { margin-bottom: 8px; }
+    .app-bebeat h3 { color: #4A9EF7; }
+    .app-notecheck h3 { color: #00D4AA; }
+    .app-bouncedeck h3, .app-pleple h3 { color: var(--accent); }
+    .app-prompterjumbo h3 { color: var(--accent); }
+    .effective { margin-top: 32px; }
+    footer { border-top: 1px solid var(--border); padding: 40px 0; text-align: center; font-size: 13px; color: var(--text-muted); }
+    footer a { color: var(--text-muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+    .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; flex-wrap: wrap; }
+    @media (max-width: 480px) { .app-section { padding: 20px; } nav a { margin-left: 16px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a href="/" class="logo">last8</a>
+      <nav>
+        <a href="/bebeat/">BeBeat.</a>
+        <a href="/notecheck/">NoteCheck</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="lang-switch">
+        <a href="#ja">日本語</a>
+        <a href="#en">English</a>
+      </div>
+
+      <section id="ja" lang="ja">
+        <h1>Android 版のテスターを募集しています</h1>
+        <p>BeBeat.（リズム練習のメトロノーム）と NoteCheck（音程をすぐ鳴らして確かめるアプリ）の Android 版を、Google Play で公開する準備をしています。公開するには、テスト版を12人以上の方に14日間続けて入れておいてもらう必要があります。手伝っていただける方を探しています。</p>
+        <h2>お願いしたいこと</h2>
+        <ul>
+          <li>テスト版を入れて、14日間、アンインストールせずにそのまま入れておいてください。毎日使わなくても大丈夫です。</li>
+          <li>気づいたことがあれば、<a href="mailto:last8.dev@gmail.com">last8.dev@gmail.com</a> まで教えていただけるとうれしいです（任意）。</li>
+        </ul>
+        <h2>参加のしかた（3分ほど）</h2>
+        <ol>
+          <li>Android スマホの Google Play で使っている Google アカウントでログインして、Google グループ「Last8 Testers」に参加します。<br><a href="https://groups.google.com/g/last8-testers">グループに参加</a></li>
+          <li>下のリンクからテスト参加のページを開き、「テスターになる」を押します。どちらか一方だけでも助かります。
+            <ul>
+              <li><a href="https://play.google.com/apps/testing/jp.last8.tempo.app">BeBeat. のテスト参加ページ</a></li>
+              <li><a href="https://play.google.com/apps/testing/jp.last8.notecheck.app">NoteCheck のテスト参加ページ</a></li>
+            </ul>
+          </li>
+          <li>Google Play からインストールします（テスト参加のページにリンクがあります）。</li>
+        </ol>
+        <h2>参加の前にご確認ください</h2>
+        <ul>
+          <li>無料です。</li>
+          <li>テスト版のアプリは、改善のために使用状況データを送信します。NoteCheck はクラッシュレポートも送信します（どちらもアプリ内の設定でオフにできます）。詳しくは <a href="/privacy/#ja">プライバシーポリシー</a> をご覧ください。</li>
+          <li>参加に使ったメールアドレスは開発者（Last8）には見えますが、ほかの参加者には見えません。</li>
+          <li>やめるときは、テスト参加のページの下にある「テスト プログラムの終了」の欄から退出し、Google グループからも退出してください。</li>
+          <li>日本を含む一部の国から参加できます。EU などヨーロッパの一部の国（EEA）と英国からは参加できません。</li>
+        </ul>
+      </section>
+
+      <hr class="lang-sep">
+
+      <section id="en" lang="en">
+        <h1>We're looking for Android testers</h1>
+        <p>We're getting the Android versions of BeBeat. (a rhythm-practice metronome) and NoteCheck (a quick pitch reference) ready for Google Play. Before we can publish, at least 12 people need to keep the test version installed for 14 days in a row. We'd love your help.</p>
+        <h2>What we're asking</h2>
+        <ul>
+          <li>Install the test version and keep it installed for 14 days. You don't need to use it every day.</li>
+          <li>If you notice anything, let us know at <a href="mailto:last8.dev@gmail.com">last8.dev@gmail.com</a> (optional).</li>
+        </ul>
+        <h2>How to join (about 3 minutes)</h2>
+        <ol>
+          <li>Sign in with the Google account you use for Google Play on your Android phone, and join the "Last8 Testers" Google Group.<br><a href="https://groups.google.com/g/last8-testers">Join the group</a></li>
+          <li>Open the testing page below and tap "Become a tester." Joining just one is a big help too.
+            <ul>
+              <li><a href="https://play.google.com/apps/testing/jp.last8.tempo.app">BeBeat. testing page</a></li>
+              <li><a href="https://play.google.com/apps/testing/jp.last8.notecheck.app">NoteCheck testing page</a></li>
+            </ul>
+          </li>
+          <li>Install the app from Google Play (the testing page has a link).</li>
+        </ol>
+        <h2>Good to know</h2>
+        <ul>
+          <li>It's free.</li>
+          <li>The test versions send usage data to help us improve the apps, and NoteCheck also sends crash reports. You can turn this off in each app's settings. See our <a href="/privacy/#en">Privacy Policy</a>.</li>
+          <li>When you join the group, the developer (Last8) can see your email address. Other members can't.</li>
+          <li>To stop testing, tap "Leave the program" on the testing page, then leave the Google Group.</li>
+          <li>Available in Japan and some other countries. Not available in the EEA (EU countries, Iceland, Liechtenstein, Norway) or the UK.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="/bebeat/">BeBeat.</a>
+        <a href="/notecheck/">NoteCheck</a>
+        <a href="/privacy/#bouncedeck">BounceDeck</a>
+        <a href="/privacy/#pleple">プレプレプレイヤー</a>
+        <a href="/privacy/#prompterjumbo">PrompterJumbo</a>
+        <a href="/privacy/">プライバシーポリシー</a>
+        <a href="https://forms.gle/aN37YC6E6BJyTHUA7">お問い合わせ</a>
+      </div>
+      <p>&copy; 2026 last8 by Kentaro Yamamoto. All rights reserved.</p>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    var root = document.documentElement;
+    var KEY = 'last8-testers-lang';
+    var secs = { ja: document.getElementById('ja'), en: document.getElementById('en') };
+    var links = document.querySelectorAll('.lang-switch a');
+    root.classList.add('js-lang');
+
+    function hashId() {
+      try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return location.hash.slice(1); }
+    }
+    function langOfHash() {
+      var id = hashId();
+      if (id === 'en' || id.indexOf('en-') === 0) return 'en';
+      if (id === 'ja') return 'ja';
+      var el = id && document.getElementById(id);
+      return el && secs.ja.contains(el) ? 'ja' : null;
+    }
+    function stored() {
+      try { var v = localStorage.getItem(KEY); return v === 'ja' || v === 'en' ? v : null; } catch (e) { return null; }
+    }
+    function browserLang() {
+      var l = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+      return /^ja/i.test(l) ? 'ja' : 'en';
+    }
+    function show(lang) {
+      root.lang = lang;
+      ['ja', 'en'].forEach(function (k) { secs[k].toggleAttribute('data-lang-hidden', k !== lang); });
+      links.forEach(function (a) {
+        if (a.getAttribute('href') === '#' + lang) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    }
+    function scrollToTarget() {
+      var id = hashId();
+      var el = id && id !== 'ja' && id !== 'en' && document.getElementById(id);
+      if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+    }
+    function fromHash() {
+      var l = langOfHash();
+      if (l) show(l);
+      scrollToTarget();
+    }
+
+    show(langOfHash() || stored() || browserLang());
+    if (langOfHash() && hashId() !== 'ja' && hashId() !== 'en') scrollToTarget();
+    window.addEventListener('hashchange', fromHash);
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var lang = a.getAttribute('href').slice(1);
+        try { localStorage.setItem(KEY, lang); } catch (err) {}
+        show(lang);
+        history.replaceState(null, '', '#' + lang);
+        window.scrollTo(0, 0);
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

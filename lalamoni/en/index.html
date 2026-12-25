@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LalaMoni — Lyrics and Chords in Huge Text</title>
+  <meta name="description" content="Lyrics too small to read in your notes app? LalaMoni shows your lyrics and chords in huge text on iPhone and iPad. No ads, no account.">
+  <meta name="author" content="last8">
+  <link rel="canonical" href="https://last8.jp/lalamoni/en/">
+  <link rel="alternate" hreflang="ja" href="https://last8.jp/lalamoni/">
+  <link rel="alternate" hreflang="en" href="https://last8.jp/lalamoni/en/">
+  <link rel="alternate" hreflang="x-default" href="https://last8.jp/lalamoni/">
+  <link rel="icon" href="/lalamoni/img/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LalaMoni — Lyrics and Chords in Huge Text">
+  <meta property="og:description" content="Lyrics too small to read in your notes app? LalaMoni shows your lyrics and chords in huge text on iPhone and iPad. No ads, no account.">
+  <meta property="og:url" content="https://last8.jp/lalamoni/en/">
+  <meta property="og:image" content="https://last8.jp/lalamoni/img/icon.png">
+  <meta name="twitter:card" content="summary">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", Helvetica, Arial, sans-serif; background: #07070b; color: #fff; line-height: 1.75; overflow-x: hidden; }
+    a { color: #8ab8ff; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; position: relative; }
+    header .container { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; padding-bottom: 20px; flex-wrap: wrap; gap: 8px 20px; }
+    header a { color: #e6e6ee; text-decoration: none; font-size: 14px; }
+    header nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    .logo { font-weight: 700; font-size: 17px; }
+    .stage { position: relative; }
+    .light { position: absolute; top: -140px; width: 420px; height: 900px; filter: blur(30px); opacity: .6; pointer-events: none; }
+    .light i { display: block; height: 100%; clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); }
+    .light.a { left: -60px; transform: rotate(-12deg); } .light.a i { background: linear-gradient(#2f7bff, transparent); }
+    .light.b { right: -60px; transform: rotate(12deg); } .light.b i { background: linear-gradient(#7a4dff, transparent); }
+    .hero { text-align: center; padding: 48px 0 72px; }
+    .hero .icon { width: 104px; height: 104px; border-radius: 24px; margin-bottom: 28px; }
+    h1, h2, .hero p { text-wrap: balance; word-break: auto-phrase; }
+    h1 { font-size: clamp(30px, 6.4vw, 54px); line-height: 1.3; font-weight: 800; margin-bottom: 20px; }
+    .hero p { font-size: 18px; max-width: 620px; margin: 0 auto; color: #e6e6ee; }
+    .badge { display: inline-block; margin: 28px 0 8px; padding: 12px 26px; border: 1px solid #5a5a68; border-radius: 999px; font-weight: 700; }
+    .hero .price { font-size: 14px; color: #b9b9c6; }
+    .feat { display: grid; grid-template-columns: 1fr 300px; gap: 56px; align-items: center; padding: 48px 0; }
+    .feat:nth-child(even) { grid-template-columns: 300px 1fr; } .feat:nth-child(even) .txt { order: 2; }
+    .feat h2 { font-size: clamp(24px, 4vw, 34px); line-height: 1.35; margin-bottom: 14px; }
+    .feat p { color: #d2d2dc; font-size: 17px; }
+    .feat img { width: 100%; height: auto; border: 6px solid #34343c; border-radius: 42px; display: block; }
+    .support { padding: 64px 0; border-top: 1px solid #26262f; }
+    .support h2 { font-size: 30px; margin-bottom: 20px; }
+    .support h3 { font-size: 22px; margin: 44px 0 8px; }
+    details { border-bottom: 1px solid #26262f; }
+    summary { cursor: pointer; padding: 16px 0; font-weight: 700; }
+    details p { padding: 0 0 18px; color: #d2d2dc; }
+    .support ul { list-style: none; margin-top: 10px; }
+    footer { border-top: 1px solid #26262f; padding: 32px 0; text-align: center; font-size: 13px; color: #a5a5b2; }
+    footer a { color: #a5a5b2; margin: 0 10px; }
+    @media (max-width: 720px) {
+      .feat, .feat:nth-child(even) { grid-template-columns: 1fr; gap: 26px; padding: 36px 0; }
+      .feat:nth-child(even) .txt { order: 0; } .feat img { max-width: 270px; margin: 0 auto; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="light a"><i></i></div><div class="light b"><i></i></div>
+    <header>
+      <div class="container">
+        <a href="/" class="logo">last8</a>
+        <nav><a href="#features">Features</a><a href="#support">Support</a><a href="/lalamoni/" lang="ja">日本語</a></nav>
+      </div>
+    </header>
+    <main>
+      <div class="container">
+        <section class="hero">
+          <img class="icon" src="/lalamoni/img/icon.png" alt="LalaMoni" width="104" height="104">
+          <h1>Lyrics too small to read<br>in your notes app?</h1>
+          <p>LalaMoni shows your lyrics and chords in huge text on iPhone and iPad. Great for solo gigs or singing in a band.</p>
+          <div class="badge">Coming soon to the App Store</div>
+          <p class="price">Free. No ads. No account.</p>
+        </section>
+        <section id="features">
+        <div class="feat">
+          <div class="txt"><h2>Lyrics and chords, big enough to read from a distance</h2><p>Large white text on a black screen. Pinch to make it bigger or smaller. The line you’re singing pulses with the beat.</p></div>
+          <img src="/lalamoni/img/big_en.jpg" alt="Stage view with lyrics and chords in very large text" width="640" height="1392" loading="lazy">
+        </div>
+        <div class="feat">
+          <div class="txt"><h2>Hands-free while you play</h2><p>Set the BPM and bars per line, tap Play, and the lyrics move on their own (4/4 only). Choose smooth scrolling or full page turns.</p></div>
+          <img src="/lalamoni/img/page_en.jpg" alt="Page view, with the first line of the next page shown at the bottom" width="640" height="1392" loading="lazy">
+        </div>
+        <div class="feat">
+          <div class="txt"><h2>Just type or paste</h2><p>Write chords like [G] and they appear above the words. Write “Chorus:” and it becomes a heading.</p></div>
+          <img src="/lalamoni/img/write_en.jpg" alt="Edit view, with chords typed in brackets inside the lyrics" width="640" height="1392" loading="lazy">
+        </div>
+        <div class="feat">
+          <div class="txt"><h2>A metronome for practice</h2><p>Play along to 8th-note, 16th-note, and four-on-the-floor grooves, or build your own. Sound is off until you turn it on.</p></div>
+          <img src="/lalamoni/img/metronome_en.jpg" alt="Settings with the metronome sound and rhythm choices" width="640" height="1392" loading="lazy">
+        </div>
+        </section>
+        <section id="support" class="support">
+          <h2>Support</h2>
+        <details><summary>The lyrics move too fast or too slow for my song</summary><p>In Edit, check that the BPM and “Bars per line” match the song. If some lines are longer or shorter, type | inside the lyrics to mark where each bar ends. If it’s still off, open ⋯ in Stage and adjust Speed.</p></details>
+        <details><summary>Can I start from the middle of a song?</summary><p>Yes. While stopped, line up the line you want with the triangles at the sides, then tap ▶ Play. In Pages mode, swipe to a page to start from its top. You can also move the lyrics while playing.</p></details>
+        <details><summary>Does it work for songs in 3/4 or 6/8?</summary><p>You can still show the lyrics and chords, but autoscroll and the metronome only work in 4/4.</p></details>
+        <details><summary>I don’t want the metronome to sound at a show</summary><p>It’s off by default. If you’ve turned it on, open ⋯ in Stage and turn off “Metronome sound” before the show. It plays even in Silent mode.</p></details>
+        <details><summary>Does it come with lyrics?</summary><p>No. Write your own or paste in what you already have.</p></details>
+        <details><summary>Where are my lyrics stored?</summary><p>On your device. We never collect your lyrics or song titles. If you delete the app, the lyrics you wrote are deleted too.</p></details>
+        <details><summary>Is there an Android version?</summary><p>Not right now. LalaMoni runs on iPhone and iPad (iOS 15 or later).</p></details>
+          <h3 id="contact">Contact</h3>
+          <p>Still stuck, or have a request? Send us a message using the form or by email.</p>
+          <ul>
+            <li><a href="https://forms.gle/aN37YC6E6BJyTHUA7">Contact form</a></li>
+            <li><a href="mailto:last8.dev@gmail.com">last8.dev@gmail.com</a></li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </div>
+  <footer>
+    <a href="/">last8</a><a href="/privacy/#en-prompterjumbo">Privacy Policy</a>
+    <p>&copy; 2026 last8</p>
+  </footer>
+</body>
+</html>

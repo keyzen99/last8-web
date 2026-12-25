@@ -247,7 +247,7 @@
 
   // 広告（utm_campaign=android-testers-id）から来た人だけを計測する。それ以外の人と、GA_ID が空のあいだは、何も読み込まない。
   (function () {
-    var GA_ID = '';
+    var GA_ID = 'G-CD7FZ4TR2Y';
     var params = new URLSearchParams(location.search);
     if (!GA_ID || params.get('utm_campaign') !== 'android-testers-id') return;
     params.delete('fbclid'); // 広告のクリックごとの識別子は送らない
@@ -255,14 +255,16 @@
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
     gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-    gtag('js', new Date());
-    gtag('config', GA_ID, {
+    // 新しい Google タグは gtag('config') に書いた設定を無視するので、js より前に set で渡す
+    gtag('set', {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       cookie_expires: 30 * 24 * 60 * 60, // 秒。最初の訪問から30日で消す
       cookie_update: false,
       page_location: location.origin + location.pathname + '?' + params
     });
+    gtag('js', new Date());
+    gtag('config', GA_ID);
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;

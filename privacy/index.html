@@ -75,7 +75,7 @@
         <a href="/notecheck/">NoteCheck</a>
         <a href="/privacy/#bouncedeck">BounceDeck</a>
         <a href="/privacy/#pleple">プレプレプレイヤー</a>
-        <a href="/privacy/#prompterjumbo">PrompterJumbo</a>
+        <a href="/lalamoni/">ララモニ</a>
       </nav>
     </div>
   </header>
@@ -83,7 +83,7 @@
   <main>
     <div class="container">
       <h1>Privacy Policy / プライバシーポリシー</h1>
-      <p class="updated">制定日 / Effective date: 2026年12月8日 / December 8, 2026<br>改定日 / Last updated: 2026年12月31日 / December 31, 2026</p>
+      <p class="updated">制定日 / Effective date: 2026年12月8日 / December 8, 2026<br>改定日 / Last updated: 2027年1月1日 / January 1, 2027</p>
 
       <div class="lang-switch">
         <a href="#ja">日本語</a>
@@ -100,7 +100,7 @@
           <li><a href="#notecheck">NoteCheck</a></li>
           <li><a href="#bouncedeck">BounceDeck</a>（BounceDeck: Rough Mix Player）</li>
           <li><a href="#pleple">プレプレプレイヤー</a>（英語名 PlePlePlayer）</li>
-          <li><a href="#prompterjumbo">PrompterJumbo</a></li>
+          <li><a href="#prompterjumbo">ララモニ</a>（英語名 LalaMoni）</li>
         </ul>
         <p>6 はアプリごとの内容、7 はウェブサイトにあるテスター募集ページについての内容で、それ以外（1〜5・8〜10）は各アプリに共通する内容です。共通する内容と 6 が食い違う場合は、6 の記載が優先されます。</p>
         <h3 id="summary">1. 概要</h3>
@@ -122,7 +122,7 @@
               <tr><td>NoteCheck</td><td>送信します（オフにできます）</td><td>送信します（オフにできます）</td></tr>
               <tr><td>BounceDeck</td><td>送信します（オフにできます）</td><td>送信します（オフにできます）</td></tr>
               <tr><td>プレプレプレイヤー</td><td>送信します（オフにできます）</td><td>送信します（オフにできます）</td></tr>
-              <tr><td>PrompterJumbo</td><td>送信します（オフにできます）</td><td>送信します（オフにできます）</td></tr>
+              <tr><td>ララモニ</td><td>送信します（オフにできます）</td><td>送信します（オフにできます）</td></tr>
             </tbody>
           </table>
         </div>
@@ -279,22 +279,27 @@
         </div>
 
         <div class="app-section app-prompterjumbo" id="prompterjumbo">
-          <h3>PrompterJumbo</h3>
-          <p class="lead">歌う人のための歌詞プロンプターです（iPhone）。歌詞とコードをメモのように書き、ステージでは大きな文字で表示して、自動でスクロールします。</p>
+          <h3>ララモニ</h3>
+          <p class="lead">歌詞とコードを特大の文字で表示するアプリです（iPhone・iPad）。歌詞とコードをメモのように書くと、大きな文字で表示し、テンポに合わせて自動で進みます。</p>
           <ul>
             <li><strong>使う SDK</strong>：Firebase Analytics（使用状況データ）、Firebase Crashlytics（クラッシュレポート）</li>
             <li><strong>送信するイベント</strong>
               <ul>
-                <li>曲を書き始めたこと（歌詞を入れた曲として初めてかどうか）</li>
-                <li>「見る」（ステージの表示）を開いたこと（曲の一覧から開いたか、書く画面から開いたか）</li>
-                <li>自動スクロールを始めたこと（BPM、1 画面あたりの小節数）</li>
+                <li>曲を書き始めたこと（歌詞を入れた曲が、これで初めてかどうか）</li>
+                <li>「見る」（ステージの表示）を開いたこと（曲の一覧・書く画面・取り込みのどこから開いたか、文字の大きさ）</li>
+                <li>再生を始めたこと（BPM、送り方（スクロールかページか）、1 行の小節数、カウントとメトロノームの音のオン・オフ、速さ）</li>
+                <li>再生が止まったこと（曲の最後まで再生したか、再生していた秒数）</li>
+                <li>表示や音の設定を変えたこと（コードの見え方（小節の行があるパートかどうかを含む）、「画面に収める」、カウント、循環コードの表示、リズムの型、メトロノームの音、「画面を消さない」の設定）</li>
+                <li>譜面を整えたこと（書く画面か取り込みの確認画面か、自動か手動か、循環コードも書き込んだか）</li>
+                <li>貼り付けや共有の確認画面を開いたこと、行を直したこと、保存したこと（貼り付けか共有か、行・見出し・コードの行・小節の行・指示の行（※ や ×2 など）の数、直した行の種類と回数、次に開いた画面、歌詞を入れた曲が、これで初めてかどうか）</li>
               </ul>
             </li>
             <li><strong>送信しないデータ</strong>：歌詞、曲名、キー、メモ</li>
             <li><strong>端末内に保存するデータ</strong>
               <ul>
-                <li>曲（曲名、歌詞とメモ、BPM、キー、1 画面あたりの小節数、文字の大きさ、スクロールの速さ）</li>
-                <li>アプリの設定（「見る」でのメモの行の表示のしかた、「使用状況データを送る」のオン・オフ）</li>
+                <li>曲（曲名、歌詞とメモ、更新した日時、BPM、キー、1 行と 1 ページの小節数、送り方、速さ、循環コードの表示、リズム、パートごとのコードの見え方）</li>
+                <li>アプリの設定（文字の大きさ、「画面に収める」、メモの行の表示のしかた、カウント、メトロノームの音と音量、「画面を消さない」の設定、「使用状況データを送る」のオン・オフ）</li>
+                <li>レビュー依頼のための記録（再生した日数、最後に再生した日、最後にレビューを依頼した日時）</li>
               </ul>
             </li>
             <li><strong>使う権限</strong>：ありません。</li>
@@ -323,7 +328,7 @@
         </ul>
         <h3 id="changes">10. ポリシーの変更</h3>
         <p>本ポリシーは、アプリや機能の追加、法令の変更などに応じて変更することがあります。重要な変更がある場合は、本ページまたは各アプリのストアページでお知らせします。変更後の本ポリシーは、本ページに掲載した時点から効力を生じます。</p>
-        <p class="effective"><strong>制定日</strong>：2026年12月8日　<strong>改定日</strong>：2026年12月31日</p>
+        <p class="effective"><strong>制定日</strong>：2026年12月8日　<strong>改定日</strong>：2027年1月1日</p>
       </section>
 
       <hr class="lang-sep">
@@ -338,7 +343,7 @@
           <li><a href="#en-notecheck">NoteCheck</a></li>
           <li><a href="#en-bouncedeck">BounceDeck</a> (BounceDeck: Rough Mix Player)</li>
           <li><a href="#en-pleple">PlePlePlayer</a> (プレプレプレイヤー in Japanese)</li>
-          <li><a href="#en-prompterjumbo">PrompterJumbo</a></li>
+          <li><a href="#en-prompterjumbo">LalaMoni</a></li>
         </ul>
         <p>Section 6 covers each App, and Section 7 covers the tester sign-up page on our website. All other sections (1–5 and 8–10) apply to all of the Apps. If they conflict with Section 6, Section 6 applies.</p>
         <h3 id="en-summary">1. Summary</h3>
@@ -360,7 +365,7 @@
               <tr><td>NoteCheck</td><td>Yes (can be turned off)</td><td>Yes (can be turned off)</td></tr>
               <tr><td>BounceDeck</td><td>Yes (can be turned off)</td><td>Yes (can be turned off)</td></tr>
               <tr><td>PlePlePlayer</td><td>Yes (can be turned off)</td><td>Yes (can be turned off)</td></tr>
-              <tr><td>PrompterJumbo</td><td>Yes (can be turned off)</td><td>Yes (can be turned off)</td></tr>
+              <tr><td>LalaMoni</td><td>Yes (can be turned off)</td><td>Yes (can be turned off)</td></tr>
             </tbody>
           </table>
         </div>
@@ -380,7 +385,7 @@
         <p><strong>Crash reports (Firebase Crashlytics)</strong></p>
         <p>The Apps send crash reports to help us find and fix bugs (for BeBeat., starting with version 0.3.11). When an App crashes or encounters a serious unexpected error, a crash report is sent with the error message and stack trace, device model, OS version, basic device state (such as free memory and disk space), and an ID that Crashlytics generates for each installation of the App. BounceDeck and PlePlePlayer, which work with files on your device, remove file and folder paths from error messages before sending.</p>
         <p><strong>How to turn it off</strong></p>
-        <p>In each App, turn off "Share usage data" or "Send usage data" in Settings. BeBeat., NoteCheck, BounceDeck, and PrompterJumbo show "Share usage data"; PlePlePlayer shows "Send usage data". Each App's entry in Section 6 tells you how to open Settings. It is on by default. While it is off, neither usage statistics nor crash reports are sent. Turning it off does not delete data that has already been sent.</p>
+        <p>In each App, turn off "Share usage data" or "Send usage data" in Settings. BeBeat., NoteCheck, BounceDeck, and LalaMoni show "Share usage data"; PlePlePlayer shows "Send usage data". Each App's entry in Section 6 tells you how to open Settings. It is on by default. While it is off, neither usage statistics nor crash reports are sent. Turning it off does not delete data that has already been sent.</p>
         <p><strong>Data retention and transfers</strong></p>
         <p>Event-level usage statistics are kept for 2 months (the data retention period set in Google Analytics); aggregated reports may be kept longer. Crash reports are kept for 90 days. Google may process this data on servers outside Japan, including in the United States. For details, see <a href="https://firebase.google.com/support/privacy">Firebase's privacy information</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
         <h3 id="en-device-data">4. Data Stored on Your Device</h3>
@@ -517,22 +522,27 @@
         </div>
 
         <div class="app-section app-prompterjumbo" id="en-prompterjumbo">
-          <h3>PrompterJumbo</h3>
-          <p class="lead">A lyrics prompter for singers (iPhone). You type lyrics and chords as simple notes, and on stage the App shows them in very large type and scrolls automatically.</p>
+          <h3>LalaMoni</h3>
+          <p class="lead">Shows your lyrics and chords in huge text (iPhone and iPad). Type lyrics and chords as you would in a notes app, and the App shows them in large text and scrolls at the tempo you set.</p>
           <ul>
             <li><strong>SDKs used</strong>: Firebase Analytics (usage statistics) and Firebase Crashlytics (crash reports)</li>
             <li><strong>Events sent</strong>
               <ul>
                 <li>Starting to write a song (whether it is your first song with lyrics)</li>
-                <li>Opening Stage, the performance view (whether you opened it from the song list or from the editing screen)</li>
-                <li>Starting auto-scroll (BPM, number of bars per screen)</li>
+                <li>Opening Stage, the performance view (whether you opened it from the song list, the editing screen, or an import, and the text size)</li>
+                <li>Starting playback (BPM, scroll or page mode, bars per line, whether the count-in and metronome sound are on, and speed)</li>
+                <li>Playback stopping (whether the song played to the end, and how long it played)</li>
+                <li>Changing display or sound settings (how chords are shown, including whether the section has bar lines; fit to screen; count-in; repeating chord progressions; rhythm pattern; metronome sound; and when the screen stays on)</li>
+                <li>Cleaning up a chord sheet (from the editing or import review screen, automatically or by you, and whether the repeating progression was written in)</li>
+                <li>Opening the review screen for pasted or shared text, correcting a line, and saving (paste or share; the number of lines, headings, chord lines, bar lines, and direction lines such as ×2; the type and number of corrections; which screen you opened next; and whether it was your first song with lyrics)</li>
               </ul>
             </li>
             <li><strong>Not sent</strong>: lyrics, song titles, keys, and notes</li>
             <li><strong>Stored on your device</strong>
               <ul>
-                <li>Your songs (title, lyrics and notes, BPM, key, bars per screen, text size, and scroll speed)</li>
-                <li>App settings (how note lines are shown in Stage, and whether "Share usage data" is on)</li>
+                <li>Your songs (title, lyrics and notes, date last edited, BPM, key, bars per line and per page, scroll or page mode, speed, repeating chord progressions, rhythm, and how chords are shown in each section)</li>
+                <li>App settings (text size, fit to screen, how note lines are shown, count-in, metronome sound and volume, when the screen stays on, and whether "Share usage data" is on)</li>
+                <li>Review prompt history (how many days you played a song, the last day you played one, and when the App last asked for a review)</li>
               </ul>
             </li>
             <li><strong>Permissions</strong>: none.</li>
@@ -561,7 +571,7 @@
         </ul>
         <h3 id="en-changes">10. Changes to This Policy</h3>
         <p>We may update this Policy when we add apps or features or when laws change. We will announce significant changes on this page or on the Apps' store listings. Changes take effect when posted on this page.</p>
-        <p class="effective"><strong>Effective date</strong>: December 8, 2026 / <strong>Last updated</strong>: December 31, 2026</p>
+        <p class="effective"><strong>Effective date</strong>: December 8, 2026 / <strong>Last updated</strong>: January 1, 2027</p>
       </section>
     </div>
   </main>
@@ -573,7 +583,7 @@
         <a href="/notecheck/">NoteCheck</a>
         <a href="/privacy/#bouncedeck">BounceDeck</a>
         <a href="/privacy/#pleple">プレプレプレイヤー</a>
-        <a href="/privacy/#prompterjumbo">PrompterJumbo</a>
+        <a href="/lalamoni/">ララモニ</a>
         <a href="/privacy/">プライバシーポリシー</a>
         <a href="https://forms.gle/aN37YC6E6BJyTHUA7">お問い合わせ</a>
       </div>

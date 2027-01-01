@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ララモニ — 歌詞とコードを特大で表示するアプリ</title>
+  <meta name="description" content="メモアプリだと歌詞が小さくて見づらい、という人へ。ララモニは、歌詞とコードを特大の文字で表示する iPhone・iPad アプリです。広告なし・アカウント登録なし。">
+  <meta name="author" content="last8">
+  <link rel="canonical" href="https://last8.jp/lalamoni/">
+  <link rel="alternate" hreflang="ja" href="https://last8.jp/lalamoni/">
+  <link rel="alternate" hreflang="en" href="https://last8.jp/lalamoni/en/">
+  <link rel="alternate" hreflang="x-default" href="https://last8.jp/lalamoni/">
+  <link rel="icon" href="/lalamoni/img/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ララモニ — 歌詞とコードを特大で表示するアプリ">
+  <meta property="og:description" content="メモアプリだと歌詞が小さくて見づらい、という人へ。ララモニは、歌詞とコードを特大の文字で表示する iPhone・iPad アプリです。広告なし・アカウント登録なし。">
+  <meta property="og:url" content="https://last8.jp/lalamoni/">
+  <meta property="og:image" content="https://last8.jp/lalamoni/img/icon.png">
+  <meta name="twitter:card" content="summary">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", Helvetica, Arial, sans-serif; background: #07070b; color: #fff; line-height: 1.75; overflow-x: hidden; }
+    a { color: #8ab8ff; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; position: relative; }
+    header .container { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; padding-bottom: 20px; flex-wrap: wrap; gap: 8px 20px; }
+    header a { color: #e6e6ee; text-decoration: none; font-size: 14px; }
+    header nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    .logo { font-weight: 700; font-size: 17px; }
+    .stage { position: relative; }
+    .light { position: absolute; top: -140px; width: 420px; height: 900px; filter: blur(30px); opacity: .6; pointer-events: none; }
+    .light i { display: block; height: 100%; clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); }
+    .light.a { left: -60px; transform: rotate(-12deg); } .light.a i { background: linear-gradient(#2f7bff, transparent); }
+    .light.b { right: -60px; transform: rotate(12deg); } .light.b i { background: linear-gradient(#7a4dff, transparent); }
+    .hero { text-align: center; padding: 48px 0 72px; }
+    .hero .icon { width: 104px; height: 104px; border-radius: 24px; margin-bottom: 28px; }
+    h1, h2, .hero p { text-wrap: balance; word-break: auto-phrase; }
+    h1 { font-size: clamp(30px, 6.4vw, 54px); line-height: 1.3; font-weight: 800; margin-bottom: 20px; }
+    .hero p { font-size: 18px; max-width: 620px; margin: 0 auto; color: #e6e6ee; }
+    .badge { display: inline-block; margin: 28px 0 8px; padding: 12px 26px; border: 1px solid #5a5a68; border-radius: 999px; font-weight: 700; }
+    .hero .price { font-size: 14px; color: #b9b9c6; }
+    .feat { display: grid; grid-template-columns: 1fr 300px; gap: 56px; align-items: center; padding: 48px 0; }
+    .feat:nth-child(even) { grid-template-columns: 300px 1fr; } .feat:nth-child(even) .txt { order: 2; }
+    .feat h2 { font-size: clamp(24px, 4vw, 34px); line-height: 1.35; margin-bottom: 14px; }
+    .feat p { color: #d2d2dc; font-size: 17px; }
+    .feat img { width: 100%; height: auto; border: 6px solid #34343c; border-radius: 42px; display: block; }
+    .support { padding: 64px 0; border-top: 1px solid #26262f; }
+    .support h2 { font-size: 30px; margin-bottom: 20px; }
+    .support h3 { font-size: 22px; margin: 44px 0 8px; }
+    details { border-bottom: 1px solid #26262f; }
+    summary { cursor: pointer; padding: 16px 0; font-weight: 700; }
+    details p { padding: 0 0 18px; color: #d2d2dc; }
+    .support ul { list-style: none; margin-top: 10px; }
+    footer { border-top: 1px solid #26262f; padding: 32px 0; text-align: center; font-size: 13px; color: #a5a5b2; }
+    footer a { color: #a5a5b2; margin: 0 10px; }
+    @media (max-width: 720px) {
+      .feat, .feat:nth-child(even) { grid-template-columns: 1fr; gap: 26px; padding: 36px 0; }
+      .feat:nth-child(even) .txt { order: 0; } .feat img { max-width: 270px; margin: 0 auto; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="light a"><i></i></div><div class="light b"><i></i></div>
+    <header>
+      <div class="container">
+        <a href="/" class="logo">last8</a>
+        <nav><a href="#features">特長</a><a href="#support">サポート</a><a href="/lalamoni/en/" lang="en">English</a></nav>
+      </div>
+    </header>
+    <main>
+      <div class="container">
+        <section class="hero">
+          <img class="icon" src="/lalamoni/img/icon.png" alt="ララモニ" width="104" height="104">
+          <h1>メモアプリの歌詞、<br>小さくて見づらくないですか？</h1>
+          <p>ララモニは、歌詞とコードを特大の文字で表示する iPhone・iPad アプリです。弾き語りにも、バンドのボーカルにも。</p>
+          <div class="badge">App Store で近日公開</div>
+          <p class="price">無料・広告なし・アカウント登録なし</p>
+        </section>
+        <section id="features">
+        <div class="feat">
+          <div class="txt"><h2>離れていても読める、特大の歌詞とコード</h2><p>黒い画面に、白い大きな文字で。文字の大きさは2本指で変えられます。今歌っている行は、リズムに合わせて光ります。</p></div>
+          <img src="/lalamoni/img/big_ja.jpg" alt="「見る」の画面。歌詞とコードが大きな文字で並んでいる" width="640" height="1392" loading="lazy">
+        </div>
+        <div class="feat">
+          <div class="txt"><h2>演奏中は、画面に触らなくていい</h2><p>BPM と1行の小節数を決めて再生すれば、歌詞が自動で進みます（4拍子の曲のみ）。なめらかに流れる「スクロール」と、まとめてめくる「ページ」を選べます。</p></div>
+          <img src="/lalamoni/img/page_ja.jpg" alt="「ページ」の画面。下に次のページの最初の行が出ている" width="640" height="1392" loading="lazy">
+        </div>
+        <div class="feat">
+          <div class="txt"><h2>メモのように書くだけ</h2><p>歌詞を書くか、貼るだけ。[G] のように書いたコードは、歌詞の上に並びます。「サビ：」と書けば見出しになります。</p></div>
+          <img src="/lalamoni/img/write_ja.jpg" alt="「書く」の画面。歌詞の中に [G] のようにコードを書いている" width="640" height="1392" loading="lazy">
+        </div>
+        <div class="feat">
+          <div class="txt"><h2>練習に使えるメトロノーム</h2><p>8ビート・16ビート・4つ打ちや、自分で組んだリズムを鳴らせます。はじめは音が出ない設定です。</p></div>
+          <img src="/lalamoni/img/metronome_ja.jpg" alt="設定の画面。メトロノームの音とリズムを選べる" width="640" height="1392" loading="lazy">
+        </div>
+        </section>
+        <section id="support" class="support">
+          <h2>サポート</h2>
+        <details><summary>メモに書いてある歌詞を入れるには？</summary><p>メモの歌詞をコピーして、曲の一覧で「貼り付け」を押してください。メモの共有ボタンから送ることもできます（「コピーを送信」にして、ララモニを選びます）。</p></details>
+        <details><summary>歌詞の進む速さが、曲と合いません</summary><p>「書く」の画面で、BPM と「1行の小節数」が曲と合っているか確かめてください。行によって長さが違うときは、歌詞の中に「|」を入れて小節を区切ってください。それでも合わないときは、「見る」の「⋯」にある「速さ」で調整できます。</p></details>
+        <details><summary>途中の行から始められますか？</summary><p>はい。停止中に、始めたい行を左右の三角に合わせて「▶ 再生」を押してください（「ページ」では、めくったページの最初から）。再生中に動かしても、そこから続きます。</p></details>
+        <details><summary>3拍子や6/8拍子の曲に使えますか？</summary><p>歌詞とコードの表示には使えますが、歌詞の自動送りとメトロノームは、4拍子だけに対応しています。</p></details>
+        <details><summary>本番でメトロノームの音を鳴らしたくありません</summary><p>はじめはオフです。オンにしたときは、本番の前に「見る」の「⋯」で「メトロノームの音」をオフにしてください。消音モードでも鳴ります。</p></details>
+        <details><summary>歌詞は入っていますか？</summary><p>いいえ。ご自分で書くか、お手持ちのものを貼ってお使いください。</p></details>
+        <details><summary>書いた歌詞は、どこに保存されますか？</summary><p>お使いの端末の中です。歌詞や曲名を外部に送ることはありません。アプリを削除すると、書いた歌詞も消えます。</p></details>
+        <details><summary>Android でも使えますか？</summary><p>今は iPhone と iPad だけです（iOS 15 以降）。</p></details>
+          <h3 id="contact">お問い合わせ</h3>
+          <p>解決しないときや、ご要望は、フォームかメールでお知らせください。</p>
+          <ul>
+            <li><a href="https://forms.gle/aN37YC6E6BJyTHUA7">お問い合わせフォーム</a></li>
+            <li><a href="mailto:last8.dev@gmail.com">last8.dev@gmail.com</a></li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </div>
+  <footer>
+    <a href="/">last8</a><a href="/privacy/#prompterjumbo">プライバシーポリシー</a>
+    <p>&copy; 2026 last8</p>
+  </footer>
+</body>
+</html>

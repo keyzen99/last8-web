@@ -161,19 +161,20 @@
             <li><strong>送信するイベント</strong>
               <ul>
                 <li>アプリを起動したこと</li>
-                <li>練習を始めたこと（BPM、拍子）</li>
-                <li>練習を終えたこと（練習時間、BPM）。練習時間が 30 秒未満のときは送信しません。</li>
+                <li>練習を始めたこと（BPM、拍子、ビートの種類）</li>
+                <li>練習を終えたこと（練習時間、BPM、ビートの種類、2・4拍のクリックを使ったかどうか）。v0.3.11 以前では、練習時間が 30 秒未満のときは送信しません。</li>
                 <li>レビュー依頼の条件を満たしたことと、レビュー依頼を呼び出したこと</li>
                 <li>「作者にひとこと」を開いたこと</li>
               </ul>
+              <p>ビートの種類と、2・4拍のクリックを使ったかどうかは、v0.3.12 以降で送信します。ビートの種類として送信するのは、「2・4拍のクリック」、アプリに入っているドラムのビートの名前、「保存したビート」「変更したビート」のような、あらかじめ決めた区分だけです。</p>
             </li>
-            <li><strong>送信しないデータ</strong>：端末に保存した練習の履歴（上のイベントに含まれる練習時間・BPM・拍子を除きます）、保存したパターン、Bluetooth 機器の名前、音声</li>
+            <li><strong>送信しないデータ</strong>：端末に保存した練習の履歴（上のイベントに含まれる練習時間・BPM・拍子・ビートの種類を除きます）、保存したビートの名前と中身、Bluetooth 機器の名前、音声</li>
             <li><strong>端末内に保存するデータ</strong>
               <ul>
-                <li>練習の履歴（BPM、拍子、開始・終了の時刻、練習時間、練習したパターンの識別子）</li>
+                <li>練習の履歴（BPM、拍子、開始・終了の時刻、練習時間、練習したビートの識別子）</li>
                 <li>ビートごとの目標 BPM</li>
-                <li>保存したパターン（出どころを含む）</li>
-                <li>アプリの設定（最後に使った BPM、拍子とリズム、Bluetooth 機器の名前ごとの同期の調整値、「使用状況データを送る」のオン・オフ）</li>
+                <li>保存したビート（名前、中身、更新した日時）</li>
+                <li>アプリの設定（最後に使った BPM、拍子、ビート、Bluetooth 機器の名前ごとの同期の調整値、「使用状況データを送る」のオン・オフ）</li>
                 <li>最後にレビューを依頼した日時</li>
               </ul>
             </li>
@@ -404,19 +405,20 @@
             <li><strong>Events sent</strong>
               <ul>
                 <li>App launch</li>
-                <li>Practice start (BPM and time signature)</li>
-                <li>Practice end (duration and BPM). Sessions shorter than 30 seconds are not sent.</li>
+                <li>Practice start (BPM, time signature, and type of beat)</li>
+                <li>Practice end (duration, BPM, type of beat, and whether the click on beats 2 and 4 was used). In version 0.3.11 and earlier, sessions shorter than 30 seconds are not sent.</li>
                 <li>That the conditions for a review request were met, and that a review request was made</li>
                 <li>Opening "Message the developer"</li>
               </ul>
+              <p>The type of beat, and whether the click on beats 2 and 4 was used, are sent starting with version 0.3.12. The type of beat is always one of a fixed set of labels, such as "click on beats 2 and 4", the name of a drum beat built into the App, "saved beat", or "edited beat".</p>
             </li>
-            <li><strong>Not sent</strong>: the practice history saved on your device (other than the duration, BPM, and time signature included in the events above), saved patterns, Bluetooth device names, and audio</li>
+            <li><strong>Not sent</strong>: the practice history saved on your device (other than the duration, BPM, time signature, and type of beat included in the events above), the names and contents of saved beats, Bluetooth device names, and audio</li>
             <li><strong>Stored on your device</strong>
               <ul>
-                <li>Practice history (BPM, time signature, start and end times, duration, and an identifier of the pattern practiced)</li>
+                <li>Practice history (BPM, time signature, start and end times, duration, and an identifier of the beat practiced)</li>
                 <li>Target BPM for each beat</li>
-                <li>Saved patterns (including where each pattern came from)</li>
-                <li>App settings (last used BPM, time signature and rhythm, Bluetooth latency adjustment for each device (stored by device name), and whether "Share usage data" is on)</li>
+                <li>Saved beats (names, contents, and when each was last updated)</li>
+                <li>App settings (last used BPM, time signature, and beat; Bluetooth latency adjustment for each device (stored by device name); and whether "Share usage data" is on)</li>
                 <li>When the App last asked for a review</li>
               </ul>
             </li>
